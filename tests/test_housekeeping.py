@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def test_permissions_integer_matches_readme():
     assert check.PERMISSIONS.value == 2416045072
-    assert str(check.PERMISSIONS.value) in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert str(check.PERMISSIONS.value) in (ROOT / "docs" / "hosting.md").read_text(encoding="utf-8")
     assert check.PERMISSIONS.attach_files
 
 
