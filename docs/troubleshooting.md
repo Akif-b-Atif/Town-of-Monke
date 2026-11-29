@@ -34,6 +34,10 @@ Working as intended: those channels appear only to those who should see them. Th
 It is read-only at night, during the Verdict, and during the Defense unless you are the accused. Dead players cannot write
 there either.
 
+**I cannot create a thread, or "Create Thread" is missing, in a game channel.**
+Working as intended. Threads are turned off in #town-centre, #mafia-lair, #jail and #graveyard, so everything that is said
+stays in the channel where the read/write rules and the archive apply.
+
 **I was removed from the game for being AFK.**
 Three days in a row without voting, acting, pressing a button or talking in Town Centre removes you. See
 [AFK rules](rules.md#inactivity-afk).
