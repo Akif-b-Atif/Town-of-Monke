@@ -51,7 +51,7 @@ The bot creates a **Town of Monke** category. You only see the channels you are 
 | **#monke-lobby** | Everyone (read-only) | Lobbies and game-over messages |
 | **#monke-commands** | Everyone can read, only admins write | Admin actions, and the game archive after each game |
 | **#town-centre** | Everyone playing | The main chat: day discussion, votes, trials and dawn reports |
-| **#mafia-lair** | Mafia only | Mafia private chat (night only) |
+| **#mafia-lair** | Mafia only | Mafia private chat: living Mafia talk at night; all Mafia, even dead ones, can read it at all times |
 | **#jail** | The prisoner only | Anonymous chat with the Jailor |
 | **#graveyard** | The dead | The dead can chat freely |
 
