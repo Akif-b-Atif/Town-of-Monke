@@ -13,6 +13,14 @@ NONE, VIEW, SEND = 0, 1, 2
 TOWN, MAFIA, JAIL, GRAVEYARD = "town", "mafia", "jail", "graveyard"
 CHANNELS = (TOWN, MAFIA, JAIL, GRAVEYARD)
 
+# Game channels never allow threads. A thread is a side channel that the channel's read/write rules do not
+# govern and that the archive does not record, so a "read-only" player could otherwise start one and talk there.
+THREAD_PERMISSIONS_OFF = {
+    "create_public_threads": False,
+    "create_private_threads": False,
+    "send_messages_in_threads": False,
+}
+
 
 def plan(state: Optional[GameState], archiving: bool = False) -> dict:
     """Returns {channel: {slot: level}}; slots absent from a channel have no access at all.
