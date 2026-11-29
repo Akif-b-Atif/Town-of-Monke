@@ -28,6 +28,9 @@ Key ideas:
   re-arm the timer.
 - **Channel permissions come from one pure function** (`adapter/planner.py`), diffed against what is applied. Handlers
   never edit permissions directly.
+- **Game channels never allow threads.** `THREAD_PERMISSIONS_OFF` in `adapter/planner.py` is part of every game-channel
+  overwrite, so no side channel exists outside the read/write rules and the archive. `tests/test_permission_matrix.py`
+  checks who can see and write where in every situation, and `tests/test_overwrites.py` checks the overwrites.
 - **Stale timers and stale buttons are harmless.** The engine ignores a mismatching `phase_id`, and prompts carry a
   freshness token.
 - **All player-visible text is data** in `flavour.yaml`. The engine emits text *keys* and variables, and the renderer
@@ -97,6 +100,8 @@ The README used to say "create a `RoleDef` and a handler and call `register()`".
 - **Slot-to-player mapping is public**, and the role-to-player mapping never is. Slot roles (`1` to `20`) have no colour,
   hoist or permissions.
 - **Mafia cannot target Mafia.** Godfather and Mafioso target menus exclude teammates.
+- **Dead Mafia read the Mafia Lair at all times** (read-only), by day and by night. Living Mafia write there only at night,
+  and not while jailed. (The original spec said "Night only" for dead Mafia; the owner confirmed always-readable.)
 - **A blocked Serial Killer attacks the blocker**, even without a chosen target. An Escort who targets the prisoner just
   gets "target in jail".
 - **Win check extras:** only Neutral Evil roles left is a draw, and two living Serial Killers do not win (the game goes on to

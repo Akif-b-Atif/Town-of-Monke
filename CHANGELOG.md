@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] - Fixes
+
+### Fixed
+- **Threads in game channels.** Read-only players could still create threads in Town Centre, Mafia Lair, Jail and
+  Graveyard and chat there, outside the channel's read/write rules and outside the post-game archive. Every game channel now
+  denies creating threads (public and private) and posting in them, in the slot-role overwrites and the `@everyone`
+  overwrite. Everything players say stays in the channel itself.
+
+### Added
+- Tests: an exhaustive permission-matrix test (every phase, paused, jailed and dead combination checked against the chat
+  rules: who can read and write where) and tests that the Discord overwrites built from the plan deny threads.
+
 ## [Unreleased] - Documentation
 
 A documentation-only release that prepares the project for 2.0. No code or behaviour changes.

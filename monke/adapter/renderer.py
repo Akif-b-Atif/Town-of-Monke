@@ -167,9 +167,10 @@ class DiscordPresenter:
     @staticmethod
     def _perm(level: int) -> discord.PermissionOverwrite:
         if level >= planner.SEND:
-            return discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True)
+            return discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True,
+                                               **planner.THREAD_PERMISSIONS_OFF)
         return discord.PermissionOverwrite(view_channel=True, send_messages=False, read_message_history=True,
-                                           add_reactions=False, send_messages_in_threads=False)
+                                           add_reactions=False, **planner.THREAD_PERMISSIONS_OFF)
 
     async def apply_permissions(self, state, force: bool = False, archiving: bool = False) -> None:
         """P0: a transition's permissions complete before its announcements (REL-17, DEAD-1)."""
@@ -184,7 +185,8 @@ class DiscordPresenter:
             if not force and self._applied.get((guild.id, key)) == sig:
                 continue  # apply only the diff
             ow = {
-                guild.default_role: discord.PermissionOverwrite(view_channel=False, send_messages=False),
+                guild.default_role: discord.PermissionOverwrite(view_channel=False, send_messages=False,
+                                                                **planner.THREAD_PERMISSIONS_OFF),
                 guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_messages=True,
                                                       read_message_history=True, embed_links=True),
             }
