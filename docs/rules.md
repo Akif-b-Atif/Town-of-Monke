@@ -120,23 +120,29 @@ everything at once. The order below always applies, and matters for strange case
 1. **Freeze.** Each player's *latest* choice is used. Dead players' actions (except a Jester's haunt) and invalid
    targets are dropped.
 2. **Jail.** The prisoner's own action is cancelled. If the Jailor chose to execute, it is queued.
-3. **Roleblocks.** Escorts block their targets. Blocked players' actions are cancelled and they are told. Targets in
-   jail cannot be blocked. Roleblock-immune roles (Jailor, Veteran, Escort) stay active and the Escort is told.
+3. **Roleblocks.** Escorts and Consorts block their targets. Blocked players' actions are cancelled and they are told.
+   Targets in jail cannot be blocked. Roleblock-immune roles (Jailor, Veteran, Escort, Consort) stay active and the
+   blocker is told.
    A blocked **Serial Killer** is marked to strike the Escort.
 4. **Mafia kill chain.** The Godfather's order and the Mafioso's choice become one kill. See below.
 5. **Alerts.** A Veteran who chose to alert (and is not jailed or blocked) goes on alert and uses one alert.
-6. **Visits.** All investigate, heal, roleblock and kill actions become *visits*. A visit to the prisoner **fails**, and
+6. **Visits.** All investigate, heal, roleblock, kill, watch, guard, frame and shoot actions become *visits*. A visit to the prisoner **fails**, and
    the visitor is told. Jailing, executing, alerting and haunting are **not** visits.
 7. **Alert shots.** Every visitor to an alert Veteran is shot (a Powerful attack).
 8. **Heals.** Doctors' healing is applied (a self-heal uses up the one-time self-heal).
-9. **Attacks.** Mafia kill, Serial Killer kills, the SK's revenge on blockers or on the Jailor, executions and haunts
-   are all evaluated **at the same time** against the state *before* any deaths. An attack succeeds if it is
-   **Unstoppable**, or if the target is **not healed** and the attack level is **higher than their defense**.
-10. **Investigations.** The Sheriff and the Consigliere get their results.
+9. **Attacks.** Mafia kill, Serial Killer kills, Vigilante shots, the SK's revenge on blockers or on the Jailor,
+   executions and haunts are all evaluated **at the same time** against the state *before* any deaths. An attack succeeds
+   if it is **Unstoppable**, or if the target is **not healed** and the attack level is **higher than their defense**.
+   Before an attack below Unstoppable is evaluated, a **Bodyguard** guarding its target steps in: the blow lands on the
+   Bodyguard, and the Bodyguard hits the attacker with a Powerful attack. Each Bodyguard fights once a night.
+   A Vigilante whose shot kills a Town player is marked for guilt.
+10. **Investigations.** The Sheriff, the Consigliere and the Investigator get their results, and Lookouts get their lists
+    of visitors. A player a Framer framed counts as framed for the Sheriff and the Investigator (not the Consigliere).
 11. **Feedback.** Players are told what happened to *their* actions (target healed, target too strong, you were
     attacked, and so on).
-12. **Deaths.** All deaths are applied at once, and announced at dawn. If a Jailor executed a **Town** member, they lose
-    their executions permanently.
+12. **Deaths.** All deaths are applied at once, and announced at dawn. A Vigilante who killed a Town player the night
+    before dies of **guilt** now (nothing can prevent it). If a Jailor executed a **Town** member, they lose their
+    executions permanently.
 
 Consequences worth remembering:
 
@@ -208,6 +214,9 @@ with `/will` and `/deathnote`, or with the buttons on your role card.
 | Mafia | A Mafia kill |
 | Serial Killer | A Serial Killer's attack |
 | Veteran | Shot while visiting an alert Veteran |
+| Vigilante | Shot by a Vigilante |
+| Bodyguard | Killed by a Bodyguard who was guarding the target |
+| Guilt | A Vigilante who killed a Town player the night before |
 | Jailor | Executed |
 | Jester haunt | Haunted by a lynched Jester |
 | Abandonment | Removed for being inactive for too long |

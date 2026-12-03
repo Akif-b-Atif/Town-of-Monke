@@ -103,7 +103,7 @@ Each night you investigate one player and learn whether they are **innocent** or
 | Result | Meaning |
 |---|---|
 | Innocent | Any Town role, the **Godfather** or the **Jester** |
-| Suspicious | The Mafioso, the Consigliere or a Serial Killer |
+| Suspicious | The Mafioso, the Consigliere, the Consort, the Framer, a Serial Killer, or anyone **framed** that night |
 
 ### What you see
 A line in your dawn recap. Everything you learn is also saved in `/journal`.
@@ -162,7 +162,7 @@ defense. You may **heal yourself once** per game.
 ### What it does
 Each night you **roleblock** one player: their night ability does not work. They are told they were blocked.
 
-- The **Jailor**, **Veteran** and other **Escorts** are immune. You are told the target is immune.
+- The **Jailor**, **Veteran**, other **Escorts** and **Consorts** are immune. You are told the target is immune.
 - Roleblocking a **Serial Killer** makes them attack **you** instead of their target.
 - Roleblocking the **Godfather** or **Mafioso** cancels their part of the kill (see
   [The Mafia kill chain](../rules.md#the-mafia-kill-chain)).
@@ -174,3 +174,141 @@ Each night you **roleblock** one player: their night ability does not work. They
 ### Tips
 - Blocking a killer is as good as saving their victim, but blocking a Serial Killer is dangerous for you.
 - Blocking someone who "should" have used an ability and getting a result of nothing can reveal their role.
+
+---
+
+## Vigilante
+
+| | |
+|---|---|
+| **Team / type** | Town Killing (`TK`) |
+| **Unique** | No |
+| **Attack / defense** | Basic / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Innocent |
+
+### What it does
+You have **three bullets** for the whole game. From the **second night** on, you may shoot one player each night. A bullet is
+spent only when the shot is really fired (a roleblocked or jailed Vigilante keeps it).
+
+**Guilt.** If your shot **kills a Town player**, you die by your own hand the **following night**. Nothing can stop that: not a
+Doctor, not a Bodyguard. Killing a Mafia member, a Neutral or someone who was healed carries no guilt.
+
+### What you see
+- A warning at dawn if you killed an innocent ("The guilt will destroy you tomorrow night").
+- The usual result for a target that was healed or too strong.
+
+### Night order
+Your shot is a Basic attack evaluated with the others in step 9 of [How the night resolves](../rules.md#how-the-night-resolves).
+Guilt is applied at step 12 (Deaths).
+
+### Interactions
+- **Doctor:** a healed target survives and you feel no guilt.
+- **Bodyguard:** a guarded target is protected; the blow lands on the Bodyguard (a Town player), so **you** feel the guilt.
+- **Godfather, Serial Killer, alert Veteran:** Basic defense, so your Basic shot cannot kill them.
+- **Death note:** you can write one; it is shown only if your shot kills.
+
+### Tips
+- Do not shoot on a hunch. Wait for a Sheriff result or a clear claim.
+- You cannot shoot on night 1, so use it to listen and plan.
+
+---
+
+## Bodyguard
+
+| | |
+|---|---|
+| **Team / type** | Town Protective (`TP`) |
+| **Unique** | No |
+| **Attack / defense** | Powerful (in a guard fight) / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Innocent |
+
+### What it does
+Each night you **guard** one player (not yourself). If that player is attacked, you and the attacker **fight**: the attacker takes
+a Powerful hit and the blow lands on you instead. You usually both die and your target lives.
+
+- Each Bodyguard fights **once a night**. If two attackers come for the same target and only one Bodyguard guards it, the second
+  attacker gets through.
+- **Unstoppable** attacks (executions, haunts) cannot be guarded against.
+- A **Doctor** who heals you can save you from the blow, but your hit on the attacker still lands.
+
+### What you see
+"You stepped in and fought" at dawn, usually followed by your death. The guarded player is told a Bodyguard saved them.
+
+### Night order
+Guards are set up before step 9 (Attacks); each attack below Unstoppable is checked against the guards of its target.
+
+### Interactions
+- **Roleblocked** or **jailed:** you do not guard.
+- **Guarding a prisoner:** the visit fails.
+- **Attackers with Powerful defense:** none exist yet, so every attacker takes the hit.
+- **Death note:** you can write one; it is shown on the body of an attacker you killed.
+
+### Tips
+- Guard the player the Mafia or a killer most wants dead, such as a claimed Sheriff.
+- A guarded Doctor, plus a Doctor healing the Bodyguard, makes a very hard target.
+
+---
+
+## Lookout
+
+| | |
+|---|---|
+| **Team / type** | Town Investigative (`TI`) |
+| **Unique** | No |
+| **Attack / defense** | None / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Innocent |
+
+### What it does
+Each night you **watch** one player's house (not your own) and learn the names of **everyone who visited** it. You do not learn
+what they did, only who came. If nobody visited, you are told so.
+
+### What you see
+A line in your dawn recap and in `/journal`, for example "You watched Maya (#3)'s house. Visitors: Sam (#2), Lee (#4)."
+
+### Night order
+Visits are collected in step 6; your report is made in step 10, after attacks, from the visits that really happened.
+
+### Interactions
+- Visits that **failed** (roleblocked visitors, visits to the prisoner) are not seen.
+- Watching a **Veteran on alert** counts as a visit: you are shot.
+- Two Lookouts watching the same house see each other.
+- A Mafioso carrying out the Godfather's order is the visitor you see.
+
+### Tips
+- Watch the people the town trusts. A "protector" who visited a victim is a good lead.
+- Many visitors are innocent. Doctors, Escorts and Bodyguards visit too.
+
+---
+
+## Investigator
+
+| | |
+|---|---|
+| **Team / type** | Town Investigative (`TI`) |
+| **Unique** | No |
+| **Attack / defense** | None / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Innocent |
+
+### What it does
+Each night you **investigate** one player and learn which **bucket** of 3 or 4 roles they belong to. Buckets are fixed, so the
+same role always gives the same result. See [the bucket table](README.md#what-the-investigator-sees).
+
+### What you see
+A clue and the list of roles in the bucket, for example: "Your target has an assortment of knives and scalpels. They are a
+Doctor, Serial Killer or Disguiser." Results are saved in `/journal`.
+
+### Night order
+Step 10 of [How the night resolves](../rules.md#how-the-night-resolves).
+
+### Interactions
+- A **framed** player always shows as bucket 6 (Framer, Vampire or Jester).
+- **Roleblocked** or **jailed:** you learn nothing.
+- Visiting a Veteran on alert gets you shot.
+
+### Tips
+- Combine buckets: if two different players share a bucket with only one role in the game, you may have found it.
+- A result naming a role the game does not have (such as Ambusher) is normal and tells you nothing extra.

@@ -97,3 +97,67 @@ The player's role in your dawn recap, and in `/journal`.
 ### Tips
 - Pass information to your family in the Lair, and point them at the Sheriff, Doctor and Jailor before the town
   finds you.
+
+---
+
+## Consort
+
+| | |
+|---|---|
+| **Team / type** | Mafia Support (`MS`) |
+| **Unique** | No |
+| **Attack / defense** | None / None |
+| **Roleblock immune** | Yes |
+| **Sheriff result** | Suspicious |
+
+### What it does
+Each night you **roleblock** one player, exactly like the [Escort](town.md#escort): their night ability does not work and they
+are told they were blocked.
+
+- The **Jailor**, **Veteran**, **Escorts** and other **Consorts** are immune. You are told the target is immune.
+- Roleblocking a **Serial Killer** makes them attack **you** instead of their target.
+- Roleblocking a Mafia teammate is allowed but usually a mistake: it cancels their part of the kill.
+
+### Night order
+Step 3 of [How the night resolves](../rules.md#how-the-night-resolves), together with the Escort.
+
+### Interactions
+- Visiting a Veteran on alert gets you shot.
+- If your target is in jail, the roleblock fails ("target in jail").
+- A Lookout watching your target sees you as a visitor.
+
+### Tips
+- Block the Doctor or the Sheriff on the night the Mafia strikes.
+- Do not block a Serial Killer.
+
+---
+
+## Framer
+
+| | |
+|---|---|
+| **Team / type** | Mafia Support (`MS`) |
+| **Unique** | No |
+| **Attack / defense** | None / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Suspicious |
+
+### What it does
+Each night you **frame** one player. For that night:
+
+- a **Sheriff** who investigates them sees **suspicious**, even if they are Town (or the Godfather);
+- an **Investigator** sees the **Framer / Vampire / Jester** bucket;
+- a **Consigliere** is not fooled and learns the real role.
+
+A frame lasts one night.
+
+### Night order
+Visits are collected in step 6; the frame is used by the investigations in step 10.
+
+### Interactions
+- **Roleblocked** or **jailed:** you do not frame.
+- A Lookout watching your target sees you as a visitor.
+
+### Tips
+- Frame the player the Sheriff is most likely to check, or a Town player the town already doubts.
+- Frame a player on the same night the Mafia wants the town to look at them.

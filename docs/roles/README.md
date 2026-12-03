@@ -1,9 +1,8 @@
 # Roles
 
-> **Version note.** Town of Monke 1.x ships with **10 roles**, exactly one per role type. Version 2.0 will add many more
-> roles to each category. This section is organised so new roles slot in without changing how you read it: the
-> category pages ([Town](town.md), [Mafia](mafia.md), [Neutral](neutral.md)) simply gain entries, and the tables below
-> gain rows.
+> **Version note.** Town of Monke 1.1.0 shipped with **10 roles**. Version 2.0 is being added in patches and plans 24
+> roles in total; this page lists every role currently in the code (**16** after patch 1). The category pages
+> ([Town](town.md), [Mafia](mafia.md), [Neutral](neutral.md)) gain an entry per role and the tables below gain rows.
 
 Every player gets one secret role at the start of the game. Your role decides your **team**, your **goal** and what
 you can do at night (or during the day).
@@ -17,9 +16,15 @@ you can do at night (or during the day).
 | [Sheriff](town.md#sheriff) | Town | Investigative | Check whether a player is suspicious | None | None | Innocent | No |
 | [Doctor](town.md#doctor) | Town | Protective | Heal one player; self-heal once | None | None | Innocent | No |
 | [Escort](town.md#escort) | Town | Support | Roleblock one player | None | None | Innocent | No |
+| [Vigilante](town.md#vigilante) | Town | Killing | Shoot one player at night (3 bullets, never on night 1); killing a Town player means death by guilt | Basic | None | Innocent | No |
+| [Bodyguard](town.md#bodyguard) | Town | Protective | Guard one player; if they are attacked you and the attacker fight and both die | Powerful (guard fights only) | None | Innocent | No |
+| [Lookout](town.md#lookout) | Town | Investigative | Watch one player's house and learn who visited | None | None | Innocent | No |
+| [Investigator](town.md#investigator) | Town | Investigative | Learn which small group of roles a player belongs to | None | None | Innocent | No |
 | [Godfather](mafia.md#godfather) | Mafia | Leader | Order the Mafia's nightly kill | Basic | Basic | **Innocent** | Yes |
 | [Mafioso](mafia.md#mafioso) | Mafia | Killing | Carry out the nightly kill | Basic | None | Suspicious | Yes |
 | [Consigliere](mafia.md#consigliere) | Mafia | Support | Learn a player's exact role | None | None | Suspicious | No |
+| [Consort](mafia.md#consort) | Mafia | Support | Roleblock one player | None | None | Suspicious | No |
+| [Framer](mafia.md#framer) | Mafia | Support | Frame a player for the night | None | None | Suspicious | No |
 | [Serial Killer](neutral.md#serial-killer) | Neutral | Killing | Kill one player each night | Basic | Basic | Suspicious | No |
 | [Jester](neutral.md#jester) | Neutral | Evil | Get lynched, then haunt a voter | Unstoppable (haunt only) | None | Innocent | No |
 
@@ -35,12 +40,12 @@ that stand for "any role of this type". Tokens are what make a game unpredictabl
 |---|---|---|
 | `Jailor` | The Jailor (exactly one required in every game) | Jailor |
 | `Godfather` | The Godfather (exactly one required in every game) | Godfather |
-| `TK` | Town Killing | Veteran |
-| `TI` | Town Investigative | Sheriff |
-| `TP` | Town Protective | Doctor |
+| `TK` | Town Killing | Veteran, Vigilante |
+| `TI` | Town Investigative | Sheriff, Investigator, Lookout |
+| `TP` | Town Protective | Doctor, Bodyguard |
 | `TS` | Town Support | Escort |
 | `MK` | Mafia Killing | Mafioso |
-| `MS` | Mafia Support | Consigliere |
+| `MS` | Mafia Support | Consigliere, Consort, Framer |
 | `NK` | Neutral Killing | Serial Killer |
 | `NE` | Neutral Evil | Jester |
 | `RT` | Random Town | Any Town role except the Jailor |
@@ -48,8 +53,9 @@ that stand for "any role of this type". Tokens are what make a game unpredictabl
 | `RN` | Random Neutral | Any Neutral role |
 | `Any` | Anything | Any role except Jailor and Godfather |
 
-Right now each type holds a single role, so `TI` always means Sheriff. In 2.0, `TI` will mean "a random Town
-Investigative role" and the same role list will produce much more varied games.
+A token means "a random role of this type", so `TI` can now be a Sheriff, an Investigator or a Lookout. Types that still
+hold a single role (`TS`, `MK`, `NK`, `NE`) will gain more as 2.0 is finished. Only **unique** roles run out of a type; a
+non-unique role can be drawn again.
 
 ## Attack and defense levels
 
@@ -58,31 +64,53 @@ Every kill has an **attack level** and every player has a **defense level**. An 
 
 | Level | Name | Examples |
 |---|---|---|
-| 0 | None | Sheriff, Doctor, Escort, Consigliere |
-| 1 | Basic | Mafioso and Godfather attacks, Serial Killer attacks. Godfather, Serial Killer, and an alert Veteran have Basic defense |
-| 2 | Powerful | Veteran shots |
+| 0 | None | Sheriff, Doctor, Escort, Consigliere, Lookout, Investigator, Consort, Framer |
+| 1 | Basic | Mafioso and Godfather attacks, Serial Killer attacks, Vigilante shots. Godfather, Serial Killer, and an alert Veteran have Basic defense |
+| 2 | Powerful | Veteran shots, the Bodyguard's hit in a guard fight |
 | 3 | Unstoppable | Jailor executions, Jester haunts |
 
 Two extra rules:
 
 - A **heal** from a Doctor stops any attack below Unstoppable, regardless of defense.
-- Unstoppable attacks ignore both defense and healing.
+- A **Bodyguard** guarding the target of an attack below Unstoppable fights the attacker instead (see
+  [Bodyguard](town.md#bodyguard)).
+- Unstoppable attacks ignore defense, healing and guards.
 
 So a Mafioso (Basic) cannot kill a Godfather, a Serial Killer, or a Veteran on alert, and a Doctor can never save
 someone from an execution or a haunt.
 
 ## Roleblock immunity
 
-The **Jailor**, **Veteran** and **Escort** cannot be roleblocked. Everyone else can.
+The **Jailor**, **Veteran**, **Escort** and **Consort** cannot be roleblocked. Everyone else can.
 
 ## What the Sheriff sees
 
 | Result | Roles |
 |---|---|
 | Innocent | All Town roles, the **Godfather**, the **Jester** |
-| Suspicious | Mafioso, Consigliere, Serial Killer |
+| Suspicious | Mafioso, Consigliere, Consort, Framer, Serial Killer, and **anyone a Framer framed that night** |
 
-Remember: an "innocent" result is not proof of Town. The Godfather and the Jester both pass.
+Remember: an "innocent" result is not proof of Town. The Godfather and the Jester both pass, and a framed Town player fails.
+
+## What the Investigator sees
+
+The Investigator learns which **bucket** a player's role is in. Buckets are fixed: the same role always gives the same bucket,
+and each result names every role in it (including roles that are not in the game yet, so a bucket never reveals which of
+its roles are in play).
+
+| # | Roles in the bucket | Clue |
+|---|---|---|
+| 1 | Vigilante, Veteran, Mafioso, Ambusher | Gunpowder, holsters, spent shells |
+| 2 | Medium, Janitor, Retributionist | Grave dirt, candles, bleach |
+| 3 | Survivor, Vampire Hunter, Amnesiac | A stake, a vest, a lost memory |
+| 4 | Spy, Blackmailer, Jailor | Secrets, sealed letters, keys and handcuffs |
+| 5 | Sheriff, Executioner, Werewolf | A badge, a noose, claws |
+| 6 | Framer, Vampire, Jester | A grin, a cape, forged papers (also what a **framed** player looks like) |
+| 7 | Lookout, Forger, Witch | A spyglass, a quill, a cauldron |
+| 8 | Escort, Transporter, Consort, Hypnotist | Perfume, a pocket watch, a ticket |
+| 9 | Doctor, Disguiser, Serial Killer | Knives and scalpels, masks |
+| 10 | Investigator, Consigliere, Mayor | Files, stamps, a sash |
+| 11 | Bodyguard, Godfather, Arsonist | Broad shoulders, a suit, smoke |
 
 ## Which teams win how
 

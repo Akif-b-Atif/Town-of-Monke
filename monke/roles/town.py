@@ -97,6 +97,73 @@ class EscortHandler(RoleHandler):
     role = ESCORT
 
 
+# ---------------------------------------------------------------------------------------------- V2, patch 1
+VIGILANTE_BULLETS = 3  # the number of shots a Vigilante has for the whole game
+
+VIGILANTE = RoleDef(
+    "vigilante", "Vigilante", C.TOWN, "TK", False, 1, 0, False, "Innocent", "TOWN",
+    abilities=(AbilityDef("shoot", C.KIND_NIGHT, "single"),),
+)
+
+
+class VigilanteHandler(RoleHandler):
+    """Three bullets, no shooting on the first night. Killing a Town player means death by guilt the next night
+    (resolved in engine/night.py)."""
+    role = VIGILANTE
+
+    def init_state(self, state, player):
+        return {"bullets_left": VIGILANTE_BULLETS, "guilt_night": None}
+
+    def can_act(self, state, player, ability):
+        return self.is_active(player) and player.state.get("bullets_left", 0) > 0 and state.night_number > 1
+
+    def uses_left(self, state, player, ability):
+        return player.state.get("bullets_left", 0)
+
+    def validate(self, state, player, ability, target, active):
+        if state.status == C.RUNNING and self.phase_ok(state, ability) and player.alive:
+            if player.state.get("bullets_left", 0) <= 0:
+                raise Rejected("vigilante.no_bullets")
+            if state.night_number <= 1:
+                raise Rejected("vigilante.first_night")
+        super().validate(state, player, ability, target, active)
+
+
+BODYGUARD = RoleDef(
+    "bodyguard", "Bodyguard", C.TOWN, "TP", False, 2, 0, False, "Innocent", "TOWN",
+    abilities=(AbilityDef("guard", C.KIND_NIGHT, "single"),),
+)
+
+
+class BodyguardHandler(RoleHandler):
+    """Guards one player (not themselves). If that player is attacked, the Bodyguard and the attacker fight: the
+    attacker takes a Powerful hit and the Bodyguard takes the blow instead. Unstoppable attacks ignore guards."""
+    role = BODYGUARD
+
+
+LOOKOUT = RoleDef(
+    "lookout", "Lookout", C.TOWN, "TI", False, 0, 0, False, "Innocent", "TOWN",
+    abilities=(AbilityDef("watch", C.KIND_NIGHT, "single"),),
+)
+
+
+class LookoutHandler(RoleHandler):
+    """Watches one house and learns who visited it (not who did what)."""
+    role = LOOKOUT
+
+
+INVESTIGATOR = RoleDef(
+    "investigator", "Investigator", C.TOWN, "TI", False, 0, 0, False, "Innocent", "TOWN",
+    abilities=(AbilityDef("investigate", C.KIND_NIGHT, "single"),),
+)
+
+
+class InvestigatorHandler(RoleHandler):
+    """Learns which fixed bucket of 3 or 4 roles the target belongs to (see engine/appearance.py)."""
+    role = INVESTIGATOR
+
+
 for _r, _h in ((JAILOR, JailorHandler), (VETERAN, VeteranHandler), (SHERIFF, SheriffHandler),
-               (DOCTOR, DoctorHandler), (ESCORT, EscortHandler)):
+               (DOCTOR, DoctorHandler), (ESCORT, EscortHandler), (VIGILANTE, VigilanteHandler),
+               (BODYGUARD, BodyguardHandler), (LOOKOUT, LookoutHandler), (INVESTIGATOR, InvestigatorHandler)):
     register(_r, _h)

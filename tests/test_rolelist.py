@@ -28,7 +28,7 @@ def test_invalid(tokens, n):
 
 def test_pool_exhaustion_and_uniqueness():
     with pytest.raises(Rejected):
-        generate_roles(v(["Jailor", "Godfather", "TK", "TK", "TI"]), random.Random(1))
+        generate_roles(v(["Jailor", "Godfather", "Mafioso", "MK", "TI"]), random.Random(1))  # the only MK is taken
     with pytest.raises(Rejected):
         generate_roles(v(["Jailor", "Godfather", "MK", "MK", "TI"]), random.Random(1))
 

@@ -87,8 +87,8 @@ combined.
 
 The 15-player list is the classic one. Check any game's defaults with `/rolelist <count>`.
 
-> **Today vs 2.0:** because each role type currently has only one role, small games repeat roles (two Sheriffs, two
-> Doctors) and `RT` often gives duplicates. When 2.0 adds more roles per type, the same lists will give much more variety.
+> **Today vs 2.0:** some role types still hold only one or two roles (`TS` is only the Escort, `MK` only the Mafioso), so
+> small games can repeat roles and `RT` can give duplicates. Every new role adds variety to the same lists.
 
 ## Settings
 

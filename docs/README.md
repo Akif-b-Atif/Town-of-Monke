@@ -45,6 +45,6 @@ entirely inside Discord. Pick your path:
 
 ## Version
 
-These docs describe **Town of Monke 1.1.0**: 10 roles, one per role type. **Version 2.0** will add many more roles. The role
+These docs describe **Town of Monke 1.1.0** (10 roles) plus the **Version 2.0** work in progress: 16 roles so far, 24 planned. The role
 docs are already organised by category (with a [template](roles/TEMPLATE.md)) so new roles are added as entries rather than
 as new structure.

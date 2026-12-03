@@ -7,12 +7,12 @@ from typing import Optional
 
 from .. import constants as C
 from ..roles import get_def, get_handler
-from . import cards, deaths
+from . import appearance, cards, deaths
 from . import events as E
 from .state import Action
 
-_VISIT_ABILITIES = {"investigate", "heal", "roleblock", "kill", "mafia_kill"}
-_ATTACK_ABILITIES = {"kill", "mafia_kill"}  # visits that are attacks: a jailed target gets the "attacked in jail" notice
+_VISIT_ABILITIES = {"investigate", "heal", "roleblock", "kill", "mafia_kill", "watch", "guard", "frame", "shoot"}
+_ATTACK_ABILITIES = {"kill", "mafia_kill", "shoot"}  # visits that are attacks: a jailed target gets the "attacked in jail" notice
 
 
 @dataclass
@@ -190,12 +190,23 @@ def resolve(s, events: list) -> NightResult:
                 players[v.actor].state["self_heals_left"] -= 1
                 note(v.actor, "doctor.self_heal_used")
 
+    # N7b Guards: a Bodyguard stands in front of one player (V2)
+    guards: dict = {}
+    for v in visits:
+        if v.ability == "guard":
+            guards.setdefault(v.target, []).append(v.actor)
+            T("guard", v.actor, v.target, "guarding")
+
     # N8 Attacks
     for v in visits:
         if v.ability == "mafia_kill":
             attacks.append(atk(v.actor, v.target, C.MAFIA_KILL))
         elif v.ability == "kill":
             attacks.append(atk(v.actor, v.target, C.SERIAL_KILLER))
+        elif v.ability == "shoot":  # the Vigilante spends a bullet when the shot is really fired (V2)
+            attacks.append(atk(v.actor, v.target, C.VIGILANTE))
+            shooter = players[v.actor].state
+            shooter["bullets_left"] = shooter.get("bullets_left", 1) - 1
     for sk, escorts in sorted(sk_counter.items()):
         for e in escorts:
             attacks.append(atk(sk, e, C.SERIAL_KILLER))
@@ -214,7 +225,20 @@ def resolve(s, events: list) -> NightResult:
     died: dict = {}
     saved: set = set()
     attacked: set = set()
-    for a in attacks:
+    spent_guards: set = set()  # each Bodyguard fights at most once a night
+    i = 0
+    while i < len(attacks):  # a guard fight appends a counter-attack, so this list can grow while we walk it
+        a = attacks[i]
+        i += 1
+        if a.level < 3:  # Unstoppable attacks (execution, haunt) cannot be guarded against
+            g = next((b for b in sorted(guards.get(a.target, [])) if b not in spent_guards), None)
+            if g is not None:
+                spent_guards.add(g)
+                T("guard", g, a.target, "intercepted", attacker=a.attacker, cause=a.cause)
+                note(g, "bodyguard.fought")
+                note(a.target, "bodyguard.saved_target")
+                attacks.append(atk(g, a.attacker, C.BODYGUARD))  # the Bodyguard hits back, Powerful
+                a.target = g  # and the blow lands on the Bodyguard instead
         t = players[a.target]
         d = get_def(t.role_id)
         attacked.add(a.target)
@@ -238,18 +262,38 @@ def resolve(s, events: list) -> NightResult:
             if text:
                 kill_notes.setdefault(a.target, []).append(text)
 
-    # N9 Investigate
+    for a in attacks:  # a Vigilante who kills a Town player dies of guilt tomorrow night (V2)
+        if a.success and a.cause == C.VIGILANTE and get_def(players[a.target].role_id).alignment == C.TOWN:
+            players[a.attacker].state["guilt_night"] = s.night_number + 1
+            note(a.attacker, "vigilante.guilt_warning")
+            T("guilt", a.attacker, a.target, "innocent_killed")
+
+    # N9 Investigate and watch. A Framer's target is `framed` for the night (V2).
+    framed = {v.target for v in visits if v.ability == "frame"}
     for v in visits:
-        if v.ability != "investigate":
-            continue
-        tdef = get_def(players[v.target].role_id)
-        if players[v.actor].role_id == "consigliere":
-            note(v.actor, "consig.result", target=v.target, role_id=tdef.id)
-            T("investigate", v.actor, v.target, "role_revealed", role=tdef.name)
-        else:
-            note(v.actor, "sheriff.result.innocent" if tdef.sheriff_result == "Innocent" else "sheriff.result.guilty",
-                 target=v.target)
-            T("investigate", v.actor, v.target, "result", role=tdef.name, result=tdef.sheriff_result)
+        if v.ability == "investigate":
+            target_p = players[v.target]
+            tdef = get_def(target_p.role_id)
+            actor_role = players[v.actor].role_id
+            if actor_role == "consigliere":
+                note(v.actor, "consig.result", target=v.target, role_id=tdef.id)
+                T("investigate", v.actor, v.target, "role_revealed", role=tdef.name)
+            elif actor_role == "investigator":
+                n = appearance.bucket_of(tdef.id, v.target in framed)
+                note(v.actor, f"investigator.bucket.{n}", target=v.target)
+                T("investigate", v.actor, v.target, "bucket", bucket=n, roles=" or ".join(appearance.bucket_names(n)))
+            else:
+                result = appearance.sheriff_result(s, target_p, v.target in framed)
+                note(v.actor, "sheriff.result.innocent" if result == "Innocent" else "sheriff.result.guilty",
+                     target=v.target)
+                T("investigate", v.actor, v.target, "result", role=tdef.name, result=result)
+        elif v.ability == "watch":
+            seen = sorted({w.actor for w in visits if w.target == v.target and w.actor != v.actor})
+            if seen:
+                note(v.actor, "lookout.result", target=v.target, players=seen)
+            else:
+                note(v.actor, "lookout.nobody", target=v.target)
+            T("watch", v.actor, v.target, "seen" if seen else "nobody", visitors=seen)
 
     # N10 Feedback
     for a in attacks:
@@ -263,6 +307,13 @@ def resolve(s, events: list) -> NightResult:
     for t in sorted(saved):
         if t not in died:
             note(t, "attack.saved_target")
+
+    for slot in sorted(players):  # guilt is not an attack: no heal, no guard, no defense can stop it (V2)
+        p = players[slot]
+        if p.alive and p.state.get("guilt_night") == s.night_number:
+            died.setdefault(slot, []).append(C.GUILT)
+            note(slot, "vigilante.guilt_death")
+            T("guilt", slot, None, "suicide")
 
     # N11 Apply deaths (simultaneous)
     result = NightResult()

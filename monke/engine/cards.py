@@ -9,7 +9,7 @@ from . import events as E
 # The ability a role's death note belongs to: roles whose ability kills (CARD-4). For the Mafia the note that is
 # attached is the one of the player who PERFORMED the kill (the Mafioso when he carries out the Godfather's order).
 NOTE_ABILITY = {"godfather": "order", "mafioso": "kill", "serial_killer": "kill", "veteran": "alert",
-                "jailor": "execute", "jester": "haunt"}
+                "jailor": "execute", "jester": "haunt", "vigilante": "shoot", "bodyguard": "guard"}
 
 
 def when_label(s) -> str:

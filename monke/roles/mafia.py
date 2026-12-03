@@ -40,5 +40,28 @@ class ConsigliereHandler(RoleHandler):
     role = CONSIGLIERE
 
 
-for _r, _h in ((GODFATHER, GodfatherHandler), (MAFIOSO, MafiosoHandler), (CONSIGLIERE, ConsigliereHandler)):
+# ---------------------------------------------------------------------------------------------- V2, patch 1
+CONSORT = RoleDef(
+    "consort", "Consort", C.MAFIA, "MS", False, 0, 0, True, "Guilty", "MAFIA",
+    abilities=(AbilityDef("roleblock", C.KIND_NIGHT, "single"),),
+)
+
+FRAMER = RoleDef(
+    "framer", "Framer", C.MAFIA, "MS", False, 0, 0, False, "Guilty", "MAFIA",
+    abilities=(AbilityDef("frame", C.KIND_NIGHT, "single"),),
+)
+
+
+class ConsortHandler(RoleHandler):
+    """The Mafia's Escort: distracts one player. Uses the same roleblock step as the Escort."""
+    role = CONSORT
+
+
+class FramerHandler(RoleHandler):
+    """Frames one player for the night: a Sheriff sees them as Guilty and an Investigator sees the Framer bucket."""
+    role = FRAMER
+
+
+for _r, _h in ((GODFATHER, GodfatherHandler), (MAFIOSO, MafiosoHandler), (CONSIGLIERE, ConsigliereHandler),
+               (CONSORT, ConsortHandler), (FRAMER, FramerHandler)):
     register(_r, _h)

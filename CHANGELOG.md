@@ -1,5 +1,14 @@
 # Changelog
+## [Unreleased] - V2 patch 1
 
+### Added
+- Six new roles: Vigilante (TK), Bodyguard (TP), Lookout and Investigator (TI), Consort and Framer (MS).
+- Investigator buckets (engine/appearance.py), a Framer's frame, Bodyguard guard fights, Vigilante guilt.
+- New causes of death: Bodyguard, Vigilante, guilt. New night results and prompts, with docs for every role.
+
+### Changed
+- The Sheriff also sees the Consort, the Framer and anyone framed that night as suspicious.
+- TK, TI, TP and MS now draw from more roles, so default role lists are more varied.
 ## [Unreleased] - Fixes
 
 ### Fixed

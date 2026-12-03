@@ -1128,3 +1128,147 @@ admin.settings.current: "Server defaults: {settings}"
 
 # Monke Commands, after a confirmed modkill.
 admin.modkill.done: "Done. The player will be removed (at once by day, at dawn if it is night)."
+
+
+# =============================================================================
+# V2 ROLES, PATCH 1: Vigilante, Bodyguard, Lookout, Investigator, Consort, Framer
+# =============================================================================
+# ----- VIGILANTE -----
+role.vigilante.name: "Vigilante"
+role.vigilante.intro: "You are the **Vigilante**, a lawman who got tired of waiting for a trial. You have three bullets. From the second night on you may shoot one player. If you kill an innocent person, the guilt will end you the following night.\nWiki: {wiki}"
+role.vigilante.goal: "Lynch every criminal and evildoer."
+role.vigilante.tips: "Never shoot on a hunch: killing a Town player kills you too. Save your bullets for someone you are sure about."
+role.vigilante.reveal: "{player} was the **Vigilante**, a one-person posse with a heavy conscience."
+role.vigilante.wiki: "https://town-of-salem.fandom.com/wiki/Vigilante"
+ability.vigilante.shoot.label: "Shoot someone ({count} bullets left)"
+
+# ----- BODYGUARD -----
+role.bodyguard.name: "Bodyguard"
+role.bodyguard.intro: "You are the **Bodyguard**, a loyal protector who stands between danger and the people you guard. Each night you may guard one player (not yourself). If they are attacked, you and the attacker fight: the attacker dies, and so do you. You cannot stop an Unstoppable attack.\nWiki: {wiki}"
+role.bodyguard.goal: "Lynch every criminal and evildoer."
+role.bodyguard.tips: "Guard someone the Mafia or a killer would want dead. If a Doctor heals you as well, you can survive the fight."
+role.bodyguard.reveal: "{player} was the **Bodyguard**, who took the blow meant for someone else."
+role.bodyguard.wiki: "https://town-of-salem.fandom.com/wiki/Bodyguard"
+ability.bodyguard.guard.label: "Guard someone"
+
+# ----- LOOKOUT -----
+role.lookout.name: "Lookout"
+role.lookout.intro: "You are the **Lookout**, a watcher who never blinks. Each night you may keep watch outside one player's house and learn the names of everyone who visits. You will not know what they did there.\nWiki: {wiki}"
+role.lookout.goal: "Lynch every criminal and evildoer."
+role.lookout.tips: "Watching a Veteran on alert gets you shot. Many visitors are innocent: Doctors and Escorts visit too."
+role.lookout.reveal: "{player} was the **Lookout**, who saw more than most would have liked."
+role.lookout.wiki: "https://town-of-salem.fandom.com/wiki/Lookout"
+ability.lookout.watch.label: "Watch someone's house"
+
+# ----- INVESTIGATOR -----
+role.investigator.name: "Investigator"
+role.investigator.intro: "You are the **Investigator**, a detective with a keen eye for small details. Each night you may investigate one player. You will not learn their exact role, but you will learn which small group of roles they belong to.\nWiki: {wiki}"
+role.investigator.goal: "Lynch every criminal and evildoer."
+role.investigator.tips: "Every result names three or four possible roles. Compare your results with what the town already knows. A framed player looks like a Framer, a Vampire or a Jester."
+role.investigator.reveal: "{player} was the **Investigator**, who left no stone unturned."
+role.investigator.wiki: "https://town-of-salem.fandom.com/wiki/Investigator"
+ability.investigator.investigate.label: "Investigate someone's belongings"
+
+# ----- CONSORT -----
+role.consort.name: "Consort"
+role.consort.intro: "You are the **Consort**, the Mafia's charming distraction. Each night you may distract one player so they cannot use their ability. Jailors, Veterans, Escorts and other Consorts are immune to your charms.\nWiki: {wiki}"
+role.consort.goal: "Kill everyone who would oppose the Mafia."
+role.consort.tips: "Distract the Doctor or the Sheriff on the night the Mafia strikes. Distracting a Veteran gets you shot."
+role.consort.reveal: "{player} was the **Consort**, a smooth talker who kept many a lawman busy."
+role.consort.wiki: "https://town-of-salem.fandom.com/wiki/Consort"
+ability.consort.roleblock.label: "Distract someone"
+
+# ----- FRAMER -----
+role.framer.name: "Framer"
+role.framer.intro: "You are the **Framer**, a forger of evidence and a master of the cover story. Each night you may frame one player. For that night a Sheriff will find them suspicious, and an Investigator will see the Framer, Vampire or Jester group.\nWiki: {wiki}"
+role.framer.goal: "Kill everyone who would oppose the Mafia."
+role.framer.tips: "A frame lasts one night. Frame someone the Sheriff is likely to check, or someone the town already doubts."
+role.framer.reveal: "{player} was the **Framer**, who could make anyone look guilty."
+role.framer.wiki: "https://town-of-salem.fandom.com/wiki/Framer"
+ability.framer.frame.label: "Frame someone"
+
+# ----- Night results for the new roles. Vars: {target}, {players} (a list of names). -----
+lookout.result:
+  - "You watched **{target}**'s house. Visitors: {players}."
+  - "Someone was busy outside **{target}**'s door tonight. You saw: {players}."
+  - "Your vigil at **{target}**'s house paid off. Visitors: {players}."
+lookout.nobody:
+  - "Nobody visited **{target}** tonight."
+  - "A quiet night at **{target}**'s house. No visitors."
+  - "You watched **{target}**'s house all night and saw nobody."
+
+bodyguard.fought:
+  - "Someone attacked the person you were guarding. You stepped in and fought them."
+  - "Your charge was attacked tonight. You took the blow and hit back."
+bodyguard.saved_target:
+  - "You were attacked tonight, but a Bodyguard fought off your attacker!"
+  - "Someone came for you in the night, but a Bodyguard stood in the way."
+  - "You heard a struggle outside. A Bodyguard saved your life."
+
+vigilante.guilt_warning:
+  - "You shot an innocent person. The guilt will destroy you tomorrow night."
+  - "You killed a member of the Town. You will not live with it past tomorrow night."
+vigilante.guilt_death:
+  - "The guilt of killing an innocent was too much. You took your own life."
+  - "You could not live with what you did. You ended it tonight."
+vigilante.no_bullets: "You have no bullets left."
+vigilante.first_night: "You cannot shoot on the first night."
+
+# ----- Investigator results: one fixed bucket per role. Vars: {target}. -----
+investigator.bucket.1:
+  - "Your target reeks of gunpowder and wears a heavy coat. **{target}** is a **Vigilante**, **Veteran**, **Mafioso** or **Ambusher**."
+  - "You find spent shells and a worn holster on **{target}**. They are a **Vigilante**, **Veteran**, **Mafioso** or **Ambusher**."
+investigator.bucket.2:
+  - "Your target keeps strange company: grave dirt, candles and a bucket of bleach. **{target}** is a **Medium**, **Janitor** or **Retributionist**."
+  - "**{target}** has dirt under their nails and a head full of the dead. They are a **Medium**, **Janitor** or **Retributionist**."
+investigator.bucket.3:
+  - "Your target is hiding something: a wooden stake, a bulletproof vest and a lost memory. **{target}** is a **Survivor**, **Vampire Hunter** or **Amnesiac**."
+  - "A stake, a vest and a diary with the pages torn out. **{target}** is a **Survivor**, **Vampire Hunter** or **Amnesiac**."
+investigator.bucket.4:
+  - "Whispers, sealed letters and a ring of keys. **{target}** is a **Spy**, **Blackmailer** or **Jailor**."
+  - "**{target}** knows too many secrets and owns a pair of handcuffs. They are a **Spy**, **Blackmailer** or **Jailor**."
+investigator.bucket.5:
+  - "Your target is the hunting type: a badge, a noose and sharp claws. **{target}** is a **Sheriff**, **Executioner** or **Werewolf**."
+  - "A tin star, a coil of rope and a clump of fur. **{target}** is a **Sheriff**, **Executioner** or **Werewolf**."
+investigator.bucket.6:
+  - "Your target wears a sly grin, a long cloak and a stack of forged papers. **{target}** is a **Framer**, **Vampire** or **Jester**."
+  - "A cape, a grin and a drawer full of someone else's handwriting. **{target}** is a **Framer**, **Vampire** or **Jester**."
+investigator.bucket.7:
+  - "Your target stays up all night with a spyglass, a quill and a cauldron. **{target}** is a **Lookout**, **Forger** or **Witch**."
+  - "A spyglass, a forged note and a pointed hat. **{target}** is a **Lookout**, **Forger** or **Witch**."
+investigator.bucket.8:
+  - "Your target moves people around: perfume, a train ticket and a swinging pocket watch. **{target}** is an **Escort**, **Transporter**, **Consort** or **Hypnotist**."
+  - "Perfume, a swinging pocket watch and a one-way ticket. **{target}** is an **Escort**, **Transporter**, **Consort** or **Hypnotist**."
+investigator.bucket.9:
+  - "Your target has an assortment of knives and scalpels. **{target}** is a **Doctor**, **Serial Killer** or **Disguiser**."
+  - "A bag of sharp instruments and a great many masks. **{target}** is a **Doctor**, **Serial Killer** or **Disguiser**."
+investigator.bucket.10:
+  - "Your target is buried in paperwork: files, stamps and a very official-looking sash. **{target}** is an **Investigator**, **Consigliere** or **Mayor**."
+  - "Case files, a magnifying glass and a ceremonial sash. **{target}** is an **Investigator**, **Consigliere** or **Mayor**."
+investigator.bucket.11:
+  - "Your target is built tough and smells faintly of smoke. **{target}** is a **Bodyguard**, **Godfather** or **Arsonist**."
+  - "A broad pair of shoulders, an expensive suit and a lighter. **{target}** is a **Bodyguard**, **Godfather** or **Arsonist**."
+
+# ----- Causes of death for the new roles. Vars: {player}. -----
+death.cause.bodyguard:
+  - "{player} was killed by a Bodyguard who stood in the way."
+  - "A Bodyguard fought {player} to the death in the dark."
+  - "{player} went after the wrong target. A Bodyguard was waiting."
+death.cause.vigilante:
+  - "{player} was shot dead by a Vigilante."
+  - "A Vigilante delivered their own justice to {player}."
+  - "{player} fell to a Vigilante's bullet."
+death.cause.guilt:
+  - "{player} could not live with the guilt and took their own life."
+  - "{player} was found dead by their own hand. Guilt had finally caught up."
+  - "Overcome by guilt, {player} ended it all."
+ui.cause.bodyguard: "a Bodyguard"
+ui.cause.vigilante: "a Vigilante"
+ui.cause.guilt: "guilt"
+
+# ----- Confirmations shown on a night prompt after a choice. Vars: {target}. -----
+action.confirm.shoot: "You will shoot **{target}** tonight."
+action.confirm.watch: "You will watch **{target}**'s house tonight."
+action.confirm.guard: "You will guard **{target}** tonight."
+action.confirm.frame: "You will frame **{target}** tonight."
+action.confirm.investigator: "You will investigate **{target}** tonight."

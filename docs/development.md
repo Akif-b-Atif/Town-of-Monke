@@ -65,6 +65,11 @@ The README used to say "create a `RoleDef` and a handler and call `register()`".
 5. Because groups and tokens (`TK`, `RT`, ...) draw from the registry automatically, the default role lists will start
    using the new role right away. Check that `default_rolelist` still produces sensible lists.
 
+> **Also remember (added during the 2.0 work):** every role must be listed in exactly one Investigator bucket in
+> `engine/appearance.py` (`test_every_registered_role_is_in_exactly_one_bucket` enforces it, and the bucket text in
+> `flavour.yaml` must name the role). A new cause of death needs `death.cause.*` and `ui.cause.*` text, an entry in
+> `compose.CAUSE_KEYS`, and an entry in `CAUSE_ROLES` in `tests/test_leaks.py` saying which role name that cause may reveal.
+
 ### Text
 
 6. Add the role's keys to `flavour.yaml` and `monke/data/flavour_default.yaml` (keep them identical): `role.<id>.name`,

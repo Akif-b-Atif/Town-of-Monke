@@ -504,6 +504,36 @@ archive.embed.title|game_id|1
 archive.embed.result||1
 archive.embed.length|minutes days|1
 archive.embed.player|slot name role fate|1
+lookout.result|target players|3
+lookout.nobody|target|3
+bodyguard.fought||2
+bodyguard.saved_target||3
+vigilante.guilt_warning||2
+vigilante.guilt_death||2
+vigilante.no_bullets||1
+vigilante.first_night||1
+investigator.bucket.1|target|2
+investigator.bucket.2|target|2
+investigator.bucket.3|target|2
+investigator.bucket.4|target|2
+investigator.bucket.5|target|2
+investigator.bucket.6|target|2
+investigator.bucket.7|target|2
+investigator.bucket.8|target|2
+investigator.bucket.9|target|2
+investigator.bucket.10|target|2
+investigator.bucket.11|target|2
+death.cause.bodyguard|player|3
+death.cause.vigilante|player|3
+death.cause.guilt|player|3
+ui.cause.bodyguard||1
+ui.cause.vigilante||1
+ui.cause.guilt||1
+action.confirm.shoot|target|1
+action.confirm.watch|target|1
+action.confirm.guard|target|1
+action.confirm.frame|target|1
+action.confirm.investigator|target|1
 """
 
 

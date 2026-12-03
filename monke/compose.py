@@ -15,7 +15,8 @@ from .roles.registry import has_role
 from .text.bank import TextBank
 
 CAUSE_KEYS = {C.MAFIA_KILL: "mafia", C.SERIAL_KILLER: "serial_killer", C.VETERAN: "veteran", C.EXECUTED: "jailor",
-              C.HAUNTED: "jester_haunt", C.LYNCHED: "lynched", C.ABANDONED: "abandoned", C.MODERATED: "moderated"}
+              C.HAUNTED: "jester_haunt", C.LYNCHED: "lynched", C.ABANDONED: "abandoned", C.MODERATED: "moderated",
+              C.BODYGUARD: "bodyguard", C.VIGILANTE: "vigilante", C.GUILT: "guilt"}
 FACTION_KEYS = {"TOWN": "town", "MAFIA": "mafia", "SERIAL_KILLER": "sk", "DRAW": "draw", "ABORTED": "aborted"}
 ALIGN_KEYS = {C.TOWN: "town", C.MAFIA: "mafia", C.NEUTRAL: "neutral"}
 COLORS = {"town": 0x2ECC71, "mafia": 0xE74C3C, "neutral": 0x95A5A6, "system": 0x3498DB, "death": 0x992D22,
@@ -415,8 +416,9 @@ class Composer:
         if target is None:
             return self.t(state, "action.confirm.jail_clear" if ability == "jail" else "action.confirm.no_action")
         key = {"heal": "heal", "roleblock": "block", "order": "mafia_order", "jail": "jail", "haunt": "haunt",
-               "investigate": "consig" if role_id == "consigliere" else "sheriff",
-               "kill": "sk_kill" if role_id == "serial_killer" else "mafia_kill"}.get(ability)
+               "investigate": {"consigliere": "consig", "investigator": "investigator"}.get(role_id, "sheriff"),
+               "kill": "sk_kill" if role_id == "serial_killer" else "mafia_kill",
+               "shoot": "shoot", "watch": "watch", "guard": "guard", "frame": "frame"}.get(ability)
         return self.t(state, f"action.confirm.{key}", target=target) if key else self.name(state, target)
 
     def card_labels(self, state) -> dict:
@@ -473,9 +475,9 @@ class Composer:
                     out.append(("death", self.t(state, "end.recap.death", player=p["slot"], causes=causes)))
             elif t == "NightTrace":
                 for step in p.get("steps", []):
-                    if step["step"] == "investigate" and step.get("outcome") in ("result", "role_revealed"):
+                    if step["step"] == "investigate" and step.get("outcome") in ("result", "role_revealed", "bucket"):
                         d = step.get("detail") or {}
-                        text = d.get("role") if step["outcome"] == "role_revealed" else d.get("result")
+                        text = {"role_revealed": d.get("role"), "bucket": d.get("roles")}.get(step["outcome"], d.get("result"))
                         out.append(("investigation", self.t(state, "end.recap.investigation", player=step["actor"],
                                                            target=step["target"], text=text)))
         return out
