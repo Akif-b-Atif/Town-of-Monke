@@ -225,8 +225,12 @@ Guilt is applied at step 12 (Deaths).
 | **Sheriff result** | Innocent |
 
 ### What it does
-Each night you **guard** one player (not yourself). If that player is attacked, you and the attacker **fight**: the attacker takes
+Each night you **guard** one player. If that player is attacked, you and the attacker **fight**: the attacker takes
 a Powerful hit and the blow lands on you instead. You usually both die and your target lives.
+
+**Self-guards.** You may guard **yourself** a limited number of times per game: one per 5 players, at least one (the same scaling as
+the Veteran's alerts). Guarding yourself does not save you from an attack, but it takes your attacker with you. A Doctor who heals
+you can still save you.
 
 - Each Bodyguard fights **once a night**. If two attackers come for the same target and only one Bodyguard guards it, the second
   attacker gets through.
@@ -262,7 +266,7 @@ Guards are set up before step 9 (Attacks); each attack below Unstoppable is chec
 | **Sheriff result** | Innocent |
 
 ### What it does
-Each night you **watch** one player's house (not your own) and learn the names of **everyone who visited** it. You do not learn
+Each night you **watch** one player's house (your own included) and learn the names of **everyone who visited** it. You do not learn
 what they did, only who came. If nobody visited, you are told so.
 
 ### What you see
@@ -274,7 +278,7 @@ Visits are collected in step 6; your report is made in step 10, after attacks, f
 ### Interactions
 - Visits that **failed** (roleblocked visitors, visits to the prisoner) are not seen.
 - Watching a **Veteran on alert** counts as a visit: you are shot.
-- Two Lookouts watching the same house see each other.
+- Two Lookouts watching the same house see each other. Your own watch of your own house is not a visit, so nobody sees it.
 - A Mafioso carrying out the Godfather's order is the visitor you see.
 
 ### Tips

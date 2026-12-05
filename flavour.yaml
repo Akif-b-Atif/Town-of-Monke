@@ -1144,7 +1144,7 @@ ability.vigilante.shoot.label: "Shoot someone ({count} bullets left)"
 
 # ----- BODYGUARD -----
 role.bodyguard.name: "Bodyguard"
-role.bodyguard.intro: "You are the **Bodyguard**, a loyal protector who stands between danger and the people you guard. Each night you may guard one player (not yourself). If they are attacked, you and the attacker fight: the attacker dies, and so do you. You cannot stop an Unstoppable attack.\nWiki: {wiki}"
+role.bodyguard.intro: "You are the **Bodyguard**, a loyal protector who stands between danger and the people you guard. Each night you may guard one player. If they are attacked, you and the attacker fight: the attacker dies, and so do you. You may also guard yourself a few times per game: you still take the blow, but you take your attacker with you. You cannot stop an Unstoppable attack.\nWiki: {wiki}"
 role.bodyguard.goal: "Lynch every criminal and evildoer."
 role.bodyguard.tips: "Guard someone the Mafia or a killer would want dead. If a Doctor heals you as well, you can survive the fight."
 role.bodyguard.reveal: "{player} was the **Bodyguard**, who took the blow meant for someone else."
@@ -1153,7 +1153,7 @@ ability.bodyguard.guard.label: "Guard someone"
 
 # ----- LOOKOUT -----
 role.lookout.name: "Lookout"
-role.lookout.intro: "You are the **Lookout**, a watcher who never blinks. Each night you may keep watch outside one player's house and learn the names of everyone who visits. You will not know what they did there.\nWiki: {wiki}"
+role.lookout.intro: "You are the **Lookout**, a watcher who never blinks. Each night you may keep watch outside one player's house (your own included) and learn the names of everyone who visits. You will not know what they did there.\nWiki: {wiki}"
 role.lookout.goal: "Lynch every criminal and evildoer."
 role.lookout.tips: "Watching a Veteran on alert gets you shot. Many visitors are innocent: Doctors and Escorts visit too."
 role.lookout.reveal: "{player} was the **Lookout**, who saw more than most would have liked."
@@ -1204,6 +1204,10 @@ bodyguard.saved_target:
   - "You were attacked tonight, but a Bodyguard fought off your attacker!"
   - "Someone came for you in the night, but a Bodyguard stood in the way."
   - "You heard a struggle outside. A Bodyguard saved your life."
+bodyguard.fought_self:
+  - "You were attacked, and you were ready for it. You took the blow and hit back."
+  - "Someone came for you tonight. You fought them off as best you could."
+bodyguard.no_self_guard: "You have no self-guards left."
 
 vigilante.guilt_warning:
   - "You shot an innocent person. The guilt will destroy you tomorrow night."

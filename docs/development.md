@@ -104,7 +104,8 @@ The README used to say "create a `RoleDef` and a handler and call `register()`".
   [Veteran page](roles/town.md#veteran) and the [attack and defense table](roles/README.md#attack-and-defense-levels).
 - **Slot-to-player mapping is public**, and the role-to-player mapping never is. Slot roles (`1` to `20`) have no colour,
   hoist or permissions.
-- **Mafia cannot target Mafia.** Godfather and Mafioso target menus exclude teammates.
+- **No Mafia ability can target another Mafia member.** The Godfather, Mafioso, Consigliere, Consort and Framer target menus
+  exclude teammates.
 - **Dead Mafia read the Mafia Lair at all times** (read-only), by day and by night. Living Mafia write there only at night,
   and not while jailed. (The original spec said "Night only" for dead Mafia; the owner confirmed always-readable.)
 - **A blocked Serial Killer attacks the blocker**, even without a chosen target. An Escort who targets the prisoner just

@@ -29,7 +29,7 @@ def test_consort_distracts_like_an_escort():
     assert "block.you_were_blocked" in keys(ev, 3)
 
 
-@pytest.mark.parametrize("target", [1, 13, 14, 18])  # Jailor, Veteran, Escort, another Consort
+@pytest.mark.parametrize("target", [1, 13, 14])  # Jailor, Veteran, Escort
 def test_consort_cannot_distract_the_immune(target):
     s, ev = run([(10, "roleblock", target)])
     assert "block.target_immune" in keys(ev, 10)
@@ -59,9 +59,28 @@ def test_one_bodyguard_only_fights_once_a_night():
     assert dead(s) == [2, 4, 9] and s.players[12].alive  # the second attacker gets through
 
 
-def test_bodyguard_cannot_guard_themselves():
-    with pytest.raises(Rejected):
-        run([(4, "guard", 4)])
+def test_a_bodyguard_may_guard_themselves_a_limited_number_of_times():
+    s, ev = run([(4, "guard", 4), (9, "kill", 4)])  # they still take the blow, but take the attacker with them
+    assert dead(s) == [4, 9] and s.players[4].state["self_guards_left"] == 3  # 20 players -> 4 self-guards
+    assert "bodyguard.fought_self" in keys(ev, 4) and "bodyguard.saved_target" not in keys(ev, 4)
+
+    s, _ = run([(4, "guard", 4), (9, "kill", 4), (3, "heal", 4)])  # a Doctor can save them
+    assert dead(s) == [9] and s.players[4].alive
+
+    def none_left(st):
+        st.players[4].state["self_guards_left"] = 0
+    with pytest.raises(Rejected) as e:
+        run([(4, "guard", 4)], mutate=none_left)
+    assert e.value.reason == "bodyguard.no_self_guard"
+    s, _ = run([(4, "guard", 3)], mutate=none_left)  # guarding someone else is still fine
+    assert s.players[4].alive
+
+
+@pytest.mark.parametrize("players,expected", [(5, 1), (9, 1), (10, 2), (20, 4)])
+def test_self_guards_scale_with_the_player_count(players, expected):
+    cast = {i: "sheriff" for i in range(1, players + 1)}
+    cast[1] = "bodyguard"
+    assert make_state(cast).players[1].state["self_guards_left"] == expected
 
 
 def test_a_jailed_target_cannot_be_guarded():
@@ -123,6 +142,14 @@ def test_a_roleblocked_vigilante_keeps_the_bullet():
     assert s.players[9].alive and s.players[5].state["bullets_left"] == 3
 
 
+# ------------------------------------------------------------------------------------------ Mafia targets
+@pytest.mark.parametrize("actor,ability,target", [(10, "roleblock", 8), (10, "roleblock", 9), (11, "frame", 8),
+                                                  (11, "frame", 10), (16, "investigate", 8), (16, "investigate", 11)])
+def test_no_mafia_ability_can_target_another_mafia_member(actor, ability, target):
+    with pytest.raises(Rejected):
+        run([(actor, ability, target)])
+
+
 # ------------------------------------------------------------------------------------------ Lookout
 def test_lookout_sees_who_visited_but_not_what_they_did():
     s, ev = run([(6, "watch", 3), (14, "roleblock", 3), (2, "investigate", 3)])
@@ -139,6 +166,16 @@ def test_lookout_does_not_list_themselves_but_sees_another_lookout():
     s, ev = run([(6, "watch", 3), (20, "watch", 3)])
     assert dict(private(ev, 6))["lookout.result"]["players"] == [20]
     assert dict(private(ev, 20))["lookout.result"]["players"] == [6]
+
+
+def test_a_lookout_may_watch_their_own_house():
+    s, ev = run([(6, "watch", 6), (3, "heal", 6)])
+    assert dict(private(ev, 6))["lookout.result"]["players"] == [3]  # their own watch is not a visit
+
+
+def test_a_lookouts_watch_of_their_own_house_is_not_shown_to_another_lookout():
+    s, ev = run([(6, "watch", 6), (20, "watch", 6)])
+    assert "lookout.nobody" in keys(ev, 20) and dict(private(ev, 20)).get("lookout.nobody") == {"target": 6}
 
 
 def test_a_visit_to_a_jailed_player_fails_so_the_lookout_sees_nothing():
@@ -187,11 +224,11 @@ def test_a_framed_player_looks_guilty_to_the_sheriff_and_like_a_framer_to_the_in
     assert "investigator.bucket.6" in keys(ev, 7)
 
 
-def test_framing_makes_even_the_godfather_look_guilty():
+def test_the_godfather_looks_innocent_and_cannot_be_framed_by_his_own_side():
     s, ev = run([(2, "investigate", 8)])
     assert "sheriff.result.innocent" in keys(ev, 2)
-    s, ev = run([(11, "frame", 8), (2, "investigate", 8)])
-    assert "sheriff.result.guilty" in keys(ev, 2)
+    with pytest.raises(Rejected):
+        run([(11, "frame", 8)])
 
 
 def test_the_consigliere_is_not_fooled_by_a_frame():

@@ -1,14 +1,20 @@
 # Changelog
+
 ## [Unreleased] - V2 patch 1
 
 ### Added
-- Six new roles: Vigilante (TK), Bodyguard (TP), Lookout and Investigator (TI), Consort and Framer (MS).
-- Investigator buckets (engine/appearance.py), a Framer's frame, Bodyguard guard fights, Vigilante guilt.
-- New causes of death: Bodyguard, Vigilante, guilt. New night results and prompts, with docs for every role.
+- Six new roles: Vigilante (TK), Bodyguard (TP), Lookout and Investigator (TI), Consort and Framer (MS). Each has a role card,
+  prompts, night results, death lines and documentation.
+- Investigator buckets (`engine/appearance.py`), a Framer's frame, Bodyguard guard fights, Vigilante guilt.
+- Bodyguard self-guards (one per 5 players, at least one), and a Lookout who can watch their own house.
+- New causes of death: Bodyguard, Vigilante, guilt.
+- Tests: scenario tests for every new role (`tests/test_roles_v2a.py`).
 
 ### Changed
 - The Sheriff also sees the Consort, the Framer and anyone framed that night as suspicious.
+- No Mafia ability can target another Mafia member (the Consigliere, Consort and Framer join the Godfather and Mafioso).
 - TK, TI, TP and MS now draw from more roles, so default role lists are more varied.
+
 ## [Unreleased] - Fixes
 
 ### Fixed

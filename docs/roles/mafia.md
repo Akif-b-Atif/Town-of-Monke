@@ -12,7 +12,7 @@ Back to the [roles overview](README.md).
   (A jailed Mafia member can read but not write.)
 - The Mafia gets **exactly one kill per night**. Who performs it depends on who is alive and free; see
   [The Mafia kill chain](../rules.md#the-mafia-kill-chain).
-- Mafia members **cannot target each other** with kills or orders.
+- Mafia members **cannot target each other** with any ability: not kills or orders, roleblocks, frames or investigations.
 - Dead Mafia keep read-only access to the Lair.
 
 ---
@@ -92,6 +92,8 @@ The player's role in your dawn recap, and in `/journal`.
 
 ### Interactions
 - **Roleblocked** or **jailed:** you learn nothing.
+- You cannot investigate other Mafia.
+- A Framer's frame does not fool you: you always learn the real role.
 - Visiting a Veteran on alert gets you shot.
 
 ### Tips
@@ -116,7 +118,7 @@ are told they were blocked.
 
 - The **Jailor**, **Veteran**, **Escorts** and other **Consorts** are immune. You are told the target is immune.
 - Roleblocking a **Serial Killer** makes them attack **you** instead of their target.
-- Roleblocking a Mafia teammate is allowed but usually a mistake: it cancels their part of the kill.
+- You cannot target other Mafia.
 
 ### Night order
 Step 3 of [How the night resolves](../rules.md#how-the-night-resolves), together with the Escort.
@@ -145,11 +147,11 @@ Step 3 of [How the night resolves](../rules.md#how-the-night-resolves), together
 ### What it does
 Each night you **frame** one player. For that night:
 
-- a **Sheriff** who investigates them sees **suspicious**, even if they are Town (or the Godfather);
+- a **Sheriff** who investigates them sees **suspicious**, even if they are Town;
 - an **Investigator** sees the **Framer / Vampire / Jester** bucket;
 - a **Consigliere** is not fooled and learns the real role.
 
-A frame lasts one night.
+A frame lasts one night. You cannot frame other Mafia.
 
 ### Night order
 Visits are collected in step 6; the frame is used by the investigations in step 10.

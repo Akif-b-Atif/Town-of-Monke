@@ -131,24 +131,40 @@ class VigilanteHandler(RoleHandler):
 
 BODYGUARD = RoleDef(
     "bodyguard", "Bodyguard", C.TOWN, "TP", False, 2, 0, False, "Innocent", "TOWN",
-    abilities=(AbilityDef("guard", C.KIND_NIGHT, "single"),),
+    abilities=(AbilityDef("guard", C.KIND_NIGHT, "single", self_allowed=True),),
 )
 
 
 class BodyguardHandler(RoleHandler):
-    """Guards one player (not themselves). If that player is attacked, the Bodyguard and the attacker fight: the
-    attacker takes a Powerful hit and the Bodyguard takes the blow instead. Unstoppable attacks ignore guards."""
+    """Guards one player. If that player is attacked, the Bodyguard and the attacker fight: the attacker takes a
+    Powerful hit and the Bodyguard takes the blow instead. Unstoppable attacks ignore guards. A Bodyguard may guard
+    themselves a limited number of times (scaled with the player count, like the Veteran's alerts): they still take
+    the blow, but they take their attacker with them."""
     role = BODYGUARD
+
+    def init_state(self, state, player):
+        return {"self_guards_left": max(1, len(state.players) // 5)}
+
+    def validate(self, state, player, ability, target, active):
+        if target == player.slot and player.state.get("self_guards_left", 0) <= 0:
+            raise Rejected("bodyguard.no_self_guard")
+        super().validate(state, player, ability, target, active)
+
+    def valid_targets(self, state, player, ability):
+        targets = super().valid_targets(state, player, ability)
+        if player.state.get("self_guards_left", 0) <= 0:
+            targets = [t for t in targets if t != player.slot]
+        return targets
 
 
 LOOKOUT = RoleDef(
     "lookout", "Lookout", C.TOWN, "TI", False, 0, 0, False, "Innocent", "TOWN",
-    abilities=(AbilityDef("watch", C.KIND_NIGHT, "single"),),
+    abilities=(AbilityDef("watch", C.KIND_NIGHT, "single", self_allowed=True),),
 )
 
 
 class LookoutHandler(RoleHandler):
-    """Watches one house and learns who visited it (not who did what)."""
+    """Watches one house (their own included) and learns who visited it (not who did what)."""
     role = LOOKOUT
 
 

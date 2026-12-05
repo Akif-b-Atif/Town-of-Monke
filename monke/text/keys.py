@@ -508,6 +508,8 @@ lookout.result|target players|3
 lookout.nobody|target|3
 bodyguard.fought||2
 bodyguard.saved_target||3
+bodyguard.fought_self||2
+bodyguard.no_self_guard||1
 vigilante.guilt_warning||2
 vigilante.guilt_death||2
 vigilante.no_bullets||1

@@ -36,7 +36,7 @@ class MafiosoHandler(_NoMafiaTargets):
     role = MAFIOSO
 
 
-class ConsigliereHandler(RoleHandler):
+class ConsigliereHandler(_NoMafiaTargets):
     role = CONSIGLIERE
 
 
@@ -52,12 +52,12 @@ FRAMER = RoleDef(
 )
 
 
-class ConsortHandler(RoleHandler):
+class ConsortHandler(_NoMafiaTargets):
     """The Mafia's Escort: distracts one player. Uses the same roleblock step as the Escort."""
     role = CONSORT
 
 
-class FramerHandler(RoleHandler):
+class FramerHandler(_NoMafiaTargets):
     """Frames one player for the night: a Sheriff sees them as Guilty and an Investigator sees the Framer bucket."""
     role = FRAMER
 

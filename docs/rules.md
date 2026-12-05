@@ -173,7 +173,7 @@ The Mafia kills **one player per night**, and the bot decides who carries it out
 | Godfather blocked or jailed, Mafioso is free | Mafioso | The Mafioso's target |
 | Neither is free | Nobody | |
 
-Mafia members **cannot target other Mafia**.
+No Mafia ability can target another Mafia member (not kills, orders, roleblocks, frames or investigations).
 
 If the target of the kill is a prisoner, the attack fails and the prisoner is told they were attacked in jail.
 

@@ -197,8 +197,8 @@ def test_dead_player_cannot_act_and_mafia_cannot_target_mafia():
 
 
 def test_sheriff_and_consigliere_results():
-    _, ev = run_night([(3, "investigate", 6), (8, "investigate", 6), (3, "investigate", 9)])
+    _, ev = run_night([(3, "investigate", 6), (8, "investigate", 10), (3, "investigate", 9)])
     assert ("sheriff.result.guilty", {"target": 9}) in private(ev, 3)  # latest action wins
-    s, ev = run_night([(3, "investigate", 6), (8, "investigate", 6)])
+    s, ev = run_night([(3, "investigate", 6), (8, "investigate", 10)])
     assert ("sheriff.result.innocent", {"target": 6}) in private(ev, 3)  # Godfather looks innocent
-    assert ("consig.result", {"target": 6, "role_id": "godfather"}) in private(ev, 8)
+    assert ("consig.result", {"target": 10, "role_id": "jester"}) in private(ev, 8)  # no Mafia ability targets Mafia

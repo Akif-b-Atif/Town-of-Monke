@@ -17,7 +17,7 @@ you can do at night (or during the day).
 | [Doctor](town.md#doctor) | Town | Protective | Heal one player; self-heal once | None | None | Innocent | No |
 | [Escort](town.md#escort) | Town | Support | Roleblock one player | None | None | Innocent | No |
 | [Vigilante](town.md#vigilante) | Town | Killing | Shoot one player at night (3 bullets, never on night 1); killing a Town player means death by guilt | Basic | None | Innocent | No |
-| [Bodyguard](town.md#bodyguard) | Town | Protective | Guard one player; if they are attacked you and the attacker fight and both die | Powerful (guard fights only) | None | Innocent | No |
+| [Bodyguard](town.md#bodyguard) | Town | Protective | Guard one player (or yourself a few times); if they are attacked you and the attacker fight and both die | Powerful (guard fights only) | None | Innocent | No |
 | [Lookout](town.md#lookout) | Town | Investigative | Watch one player's house and learn who visited | None | None | Innocent | No |
 | [Investigator](town.md#investigator) | Town | Investigative | Learn which small group of roles a player belongs to | None | None | Innocent | No |
 | [Godfather](mafia.md#godfather) | Mafia | Leader | Order the Mafia's nightly kill | Basic | Basic | **Innocent** | Yes |

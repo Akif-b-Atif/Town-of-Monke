@@ -195,6 +195,8 @@ def resolve(s, events: list) -> NightResult:
     for v in visits:
         if v.ability == "guard":
             guards.setdefault(v.target, []).append(v.actor)
+            if v.target == v.actor:  # a self-guard spends one of the Bodyguard's limited self-guards
+                players[v.actor].state["self_guards_left"] = players[v.actor].state.get("self_guards_left", 1) - 1
             T("guard", v.actor, v.target, "guarding")
 
     # N8 Attacks
@@ -235,8 +237,11 @@ def resolve(s, events: list) -> NightResult:
             if g is not None:
                 spent_guards.add(g)
                 T("guard", g, a.target, "intercepted", attacker=a.attacker, cause=a.cause)
-                note(g, "bodyguard.fought")
-                note(a.target, "bodyguard.saved_target")
+                if g == a.target:  # guarding yourself: you still take the blow, but you take the attacker with you
+                    note(g, "bodyguard.fought_self")
+                else:
+                    note(g, "bodyguard.fought")
+                    note(a.target, "bodyguard.saved_target")
                 attacks.append(atk(g, a.attacker, C.BODYGUARD))  # the Bodyguard hits back, Powerful
                 a.target = g  # and the blow lands on the Bodyguard instead
         t = players[a.target]
@@ -288,7 +293,8 @@ def resolve(s, events: list) -> NightResult:
                      target=v.target)
                 T("investigate", v.actor, v.target, "result", role=tdef.name, result=result)
         elif v.ability == "watch":
-            seen = sorted({w.actor for w in visits if w.target == v.target and w.actor != v.actor})
+            seen = sorted({w.actor for w in visits if w.target == v.target and w.actor != v.actor
+                           and w.actor != w.target})  # nobody's visit to their own house counts
             if seen:
                 note(v.actor, "lookout.result", target=v.target, players=seen)
             else:
