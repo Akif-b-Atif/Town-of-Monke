@@ -9,7 +9,7 @@ from ..roles import get_def
 
 @dataclass
 class Outcome:
-    faction: str  # TOWN | MAFIA | SERIAL_KILLER | DRAW | ABORTED
+    faction: str  # TOWN | MAFIA | a neutral killer's win_faction (SERIAL_KILLER, WEREWOLF, ARSONIST) | DRAW | ABORTED
     winners: list = field(default_factory=list)
     reason: str = ""
 
@@ -30,8 +30,14 @@ def check(s) -> Optional[Outcome]:
         return Outcome("TOWN", _winners(s, "TOWN"), "all threats eliminated")
     if mafia and not town and not nk:
         return Outcome("MAFIA", _winners(s, "MAFIA"), "the Mafia took the town")
-    if len(nk) == 1 and not town and not mafia:
-        return Outcome("SERIAL_KILLER", _winners(s, "SERIAL_KILLER"), "the Serial Killer is the last killer standing")
+    if nk and not town and not mafia:
+        factions = {get_def(p.role_id).win_faction for p in nk}
+        if len(factions) == 1:  # killers of the same kind are teammates and win together (V2)
+            faction = next(iter(factions))
+            name = get_def(nk[0].role_id).name
+            reason = f"the {name} is the last killer standing" if len(nk) == 1 else f"the {name}s are the last killers standing"
+            return Outcome(faction, _winners(s, faction), reason)
+        # different kinds of neutral killer: the game goes on until only one kind is left
     if not town and not mafia and not nk:
         return Outcome("DRAW", [], "only neutral roles remain")
     return None

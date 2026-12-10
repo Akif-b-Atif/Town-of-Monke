@@ -536,6 +536,26 @@ action.confirm.watch|target|1
 action.confirm.guard|target|1
 action.confirm.frame|target|1
 action.confirm.investigator|target|1
+janitor.result|target role|3
+janitor.will|target will|2
+janitor.no_cleans||1
+arsonist.list|players|3
+arsonist.nobody||3
+arsonist.nothing_to_ignite||1
+death.cleaned|player|3
+death.cause.werewolf|player|3
+death.cause.arson|player|3
+ui.cause.werewolf||1
+ui.cause.arson||1
+action.confirm.rampage|target|1
+action.confirm.douse|target|1
+action.confirm.ignite||1
+action.confirm.ignite_off||1
+action.confirm.clean|target|1
+end.werewolf||2
+end.arsonist||2
+ui.end.title.werewolf||1
+ui.end.title.arsonist||1
 """
 
 

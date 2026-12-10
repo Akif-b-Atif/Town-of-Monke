@@ -175,7 +175,7 @@ Different:
 - **Noon** is the only voting phase. Trials need a **strict majority of the living**.
 - **Three pardons** end the day's trials, and a lynching ends them as well.
 - **Votes are public** and **verdicts are revealed by name**.
-- There are **16 roles** at the moment, and more arrive as 2.0 is finished. See [Roles](roles/README.md) for every one.
+- There are **19 roles** at the moment, and more arrive as 2.0 is finished. See [Roles](roles/README.md) for every one.
 - There are **no Mafioso promotions** (if the Mafioso dies, the Godfather does the killing), and dead players cannot read the Mafia Lair unless they were Mafia.
 
 ## Frequently asked questions

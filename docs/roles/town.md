@@ -131,7 +131,8 @@ A line in your dawn recap. Everything you learn is also saved in `/journal`.
 
 ### What it does
 Each night you protect one player. A healed player survives any attack **below Unstoppable**, regardless of their
-defense. You may **heal yourself once** per game.
+defense. You may **heal yourself** a limited number of times per game: one per 5 players, at least one (the same scaling as
+the Veteran's alerts).
 
 ### What you see
 - If your patient was attacked, you are told so.
@@ -145,7 +146,7 @@ defense. You may **heal yourself once** per game.
 
 ### Tips
 - Guess what the killers want. Healing the player who is most loudly "claiming" a strong role often pays off.
-- Save your one self-heal for when you think you are a target.
+- Save your self-heals for when you think you are a target.
 
 ---
 

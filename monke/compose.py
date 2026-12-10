@@ -16,8 +16,10 @@ from .text.bank import TextBank
 
 CAUSE_KEYS = {C.MAFIA_KILL: "mafia", C.SERIAL_KILLER: "serial_killer", C.VETERAN: "veteran", C.EXECUTED: "jailor",
               C.HAUNTED: "jester_haunt", C.LYNCHED: "lynched", C.ABANDONED: "abandoned", C.MODERATED: "moderated",
-              C.BODYGUARD: "bodyguard", C.VIGILANTE: "vigilante", C.GUILT: "guilt"}
-FACTION_KEYS = {"TOWN": "town", "MAFIA": "mafia", "SERIAL_KILLER": "sk", "DRAW": "draw", "ABORTED": "aborted"}
+              C.BODYGUARD: "bodyguard", C.VIGILANTE: "vigilante", C.GUILT: "guilt", C.WEREWOLF: "werewolf",
+              C.ARSON: "arson"}
+FACTION_KEYS = {"TOWN": "town", "MAFIA": "mafia", "SERIAL_KILLER": "sk", "WEREWOLF": "werewolf", "ARSONIST": "arsonist",
+                "DRAW": "draw", "ABORTED": "aborted"}
 ALIGN_KEYS = {C.TOWN: "town", C.MAFIA: "mafia", C.NEUTRAL: "neutral"}
 COLORS = {"town": 0x2ECC71, "mafia": 0xE74C3C, "neutral": 0x95A5A6, "system": 0x3498DB, "death": 0x992D22,
           "gold": 0xC27C0E}
@@ -174,9 +176,10 @@ class Composer:
     def death_lines(self, state, slot: int) -> list:
         p = state.players[slot]
         d = p.death or {"causes": []}
+        cleaned = bool(d.get("cleaned"))  # a Janitor hid the role and the will (only the Janitor learned them)
         out = [self.cause_line(state, slot, d["causes"]),
-               self.t(state, f"role.{p.role_id}.reveal", player=slot)]
-        if d.get("will"):
+               self.t(state, "death.cleaned", player=slot) if cleaned else self.t(state, f"role.{p.role_id}.reveal", player=slot)]
+        if d.get("will") and not cleaned:
             out.append(self.t(state, "death.will", player=slot, will=d["will"]))
         if d.get("note"):
             out.append(self.t(state, "death.note", note=d["note"]))
@@ -413,12 +416,15 @@ class Composer:
             return self.t(state, "action.confirm.alert" if active else "action.confirm.alert_off")
         if ability == "execute":
             return self.t(state, "action.confirm.execute" if active else "action.confirm.execute_cancel")
+        if ability == "ignite":
+            return self.t(state, "action.confirm.ignite" if active else "action.confirm.ignite_off")
         if target is None:
             return self.t(state, "action.confirm.jail_clear" if ability == "jail" else "action.confirm.no_action")
         key = {"heal": "heal", "roleblock": "block", "order": "mafia_order", "jail": "jail", "haunt": "haunt",
                "investigate": {"consigliere": "consig", "investigator": "investigator"}.get(role_id, "sheriff"),
                "kill": "sk_kill" if role_id == "serial_killer" else "mafia_kill",
-               "shoot": "shoot", "watch": "watch", "guard": "guard", "frame": "frame"}.get(ability)
+               "shoot": "shoot", "watch": "watch", "guard": "guard", "frame": "frame", "rampage": "rampage",
+               "douse": "douse", "clean": "clean"}.get(ability)
         return self.t(state, f"action.confirm.{key}", target=target) if key else self.name(state, target)
 
     def card_labels(self, state) -> dict:

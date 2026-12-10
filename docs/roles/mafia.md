@@ -163,3 +163,39 @@ Visits are collected in step 6; the frame is used by the investigations in step 
 ### Tips
 - Frame the player the Sheriff is most likely to check, or a Town player the town already doubts.
 - Frame a player on the same night the Mafia wants the town to look at them.
+
+---
+
+## Janitor
+
+| | |
+|---|---|
+| **Team / type** | Mafia Support (`MS`) |
+| **Unique** | No |
+| **Attack / defense** | None / None |
+| **Roleblock immune** | No |
+| **Sheriff result** | Suspicious |
+
+### What it does
+Each night you **clean** one player. If that player **dies that night**, nobody learns their role or reads their last will: the
+dawn announcement says the body could not be identified. **Only you** learn the role and the will, in your dawn recap.
+
+- You have a **limited number of cleans**: one per 5 players, at least one. A clean is spent only when the player really
+  dies. If your target survives, you keep it.
+- You cannot target other Mafia.
+- A clean hides the role and will only. The cause of death is still announced, and a death note is still shown.
+
+### What you see
+"You cleaned Maya (#3)'s body. They were a Sheriff." and, if they wrote one, their will.
+
+### Night order
+Visits are collected in step 6; cleaning is applied in step 12 (Deaths), only to players who died.
+
+### Interactions
+- **Roleblocked** or **jailed:** you do not clean.
+- A Lookout watching your target sees you as a visitor.
+- Visiting a Veteran on alert gets you shot.
+
+### Tips
+- Clean the player the Mafia is killing: the town loses its clue about who the Mafia wants dead.
+- Do not waste cleans on players who are unlikely to die.

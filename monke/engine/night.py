@@ -11,8 +11,9 @@ from . import appearance, cards, deaths
 from . import events as E
 from .state import Action
 
-_VISIT_ABILITIES = {"investigate", "heal", "roleblock", "kill", "mafia_kill", "watch", "guard", "frame", "shoot"}
-_ATTACK_ABILITIES = {"kill", "mafia_kill", "shoot"}  # visits that are attacks: a jailed target gets the "attacked in jail" notice
+_VISIT_ABILITIES = {"investigate", "heal", "roleblock", "kill", "mafia_kill", "watch", "guard", "frame", "shoot",
+                    "rampage", "douse", "clean"}
+_ATTACK_ABILITIES = {"kill", "mafia_kill", "shoot", "rampage"}  # visits that are attacks: a jailed target gets the "attacked in jail" notice
 
 
 @dataclass
@@ -209,6 +210,22 @@ def resolve(s, events: list) -> NightResult:
             attacks.append(atk(v.actor, v.target, C.VIGILANTE))
             shooter = players[v.actor].state
             shooter["bullets_left"] = shooter.get("bullets_left", 1) - 1
+        elif v.ability == "rampage":  # the owner of the house (home or not) and everyone who visits it (V2)
+            victims = {v.target} | {w.actor for w in visits if w.target == v.target}
+            victims.discard(v.actor)
+            for victim in sorted(victims):
+                attacks.append(atk(v.actor, victim, C.WEREWOLF))
+            T("rampage", v.actor, v.target, "rampage", victims=sorted(victims))
+    for slot, act in sorted(actions.items()):  # an Arsonist who ignites burns last night's doused and their visitors (V2)
+        if act.ability_id == "ignite" and act.active and slot not in cancelled:
+            burning = {d for d in players[slot].state.get("doused", []) if players[d].alive}
+            if not burning:
+                continue
+            victims = burning | {w.actor for w in visits if w.target in burning and w.actor != slot}
+            for victim in sorted(victims):
+                attacks.append(atk(slot, victim, C.ARSON))  # level 3: Unstoppable
+            players[slot].state["doused"] = []
+            T("ignite", slot, None, "ignited", burned=sorted(burning), victims=sorted(victims))
     for sk, escorts in sorted(sk_counter.items()):
         for e in escorts:
             attacks.append(atk(sk, e, C.SERIAL_KILLER))
@@ -273,6 +290,21 @@ def resolve(s, events: list) -> NightResult:
             note(a.attacker, "vigilante.guilt_warning")
             T("guilt", a.attacker, a.target, "innocent_killed")
 
+    # N8b Dousing (V2). Silent: the Arsonist is the only one who ever hears about it. Visitors to the Arsonist's house
+    # are doused too. Burned players (just ignited) were already cleared from the list above.
+    for slot, p in sorted(players.items()):
+        if p.role_id != "arsonist" or not p.alive:
+            continue
+        doused = set(p.state.get("doused", []))
+        for v in visits:
+            if v.ability == "douse" and v.actor == slot:
+                doused.add(v.target)
+                T("douse", slot, v.target, "doused")
+            elif v.target == slot and v.actor != slot:
+                doused.add(v.actor)
+                T("douse", slot, v.actor, "visited_the_arsonist")
+        p.state["doused"] = sorted(doused)
+
     # N9 Investigate and watch. A Framer's target is `framed` for the night (V2).
     framed = {v.target for v in visits if v.ability == "frame"}
     for v in visits:
@@ -328,6 +360,16 @@ def resolve(s, events: list) -> NightResult:
         result.death_events.append(deaths.kill(s, slot, causes, where="dawn", note=" ".join(kill_notes.get(slot, []))))
         result.deaths.append((slot, causes))
         T("death", slot, None, "died", causes=list(causes))
+        for v in visits:  # a Janitor's clean works only if the target really died tonight (V2)
+            if v.ability == "clean" and v.target == slot and not players[slot].death.get("cleaned"):
+                players[slot].death["cleaned"] = True
+                result.death_events[-1].payload["cleaned"] = True
+                cleaner = players[v.actor]
+                cleaner.state["cleans_left"] = cleaner.state.get("cleans_left", 1) - 1
+                note(v.actor, "janitor.result", target=slot, role_id=players[slot].role_id)
+                if players[slot].death.get("will"):
+                    note(v.actor, "janitor.will", target=slot, will=players[slot].death["will"])
+                T("clean", v.actor, slot, "cleaned")
         if C.EXECUTED in causes and get_def(players[slot].role_id).alignment == C.TOWN and exec_by is not None:
             players[exec_by].state["jailor_exec_disabled"] = True
             note(exec_by, "jailor.exec_disabled")
@@ -344,6 +386,13 @@ def resolve(s, events: list) -> NightResult:
             result.deaths.append((slot, [C.MODERATED]))
             T("death", slot, None, "died", causes=[C.MODERATED])
     s.modkill_queue = []
+    for slot, p in sorted(players.items()):  # the Arsonist's list of doused players, every night (V2)
+        if p.role_id == "arsonist" and p.alive:
+            p.state["doused"] = [d for d in p.state.get("doused", []) if players[d].alive]
+            if p.state["doused"]:
+                note(slot, "arsonist.list", players=list(p.state["doused"]))
+            else:
+                note(slot, "arsonist.nobody")
     if prisoner is not None and players[prisoner].alive:
         note(prisoner, "jail.release")
     events.append(E.ev(E.T.NIGHT_TRACE, E.ADMIN, night=s.night_number, steps=trace))

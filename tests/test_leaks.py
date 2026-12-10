@@ -67,7 +67,7 @@ def test_no_public_message_names_a_role_or_the_seed_outside_the_reveals():
 
 
 CAUSE_ROLES = {C.SERIAL_KILLER: "serial_killer", C.VETERAN: "veteran", C.EXECUTED: "jailor", C.HAUNTED: "jester",
-              C.BODYGUARD: "bodyguard", C.VIGILANTE: "vigilante"}
+              C.BODYGUARD: "bodyguard", C.VIGILANTE: "vigilante", C.WEREWOLF: "werewolf"}
 
 
 def test_dawn_and_death_messages_reveal_only_what_the_rules_reveal():

@@ -144,12 +144,21 @@ def test_two_attackers_one_death_two_causes():
     assert set(s.players[3].death["causes"]) == {C.MAFIA_KILL, C.SERIAL_KILLER}
 
 
-def test_doctor_self_heal_once():
-    s, _ = run_night([(4, "heal", 4), (9, "kill", 4)])
-    assert dead(s) == [] and s.players[4].state["self_heals_left"] == 0
-    s.phase = C.NIGHT
+def test_doctor_self_heals_are_limited_and_scale_with_the_player_count():
+    s, _ = run_night([(4, "heal", 4), (9, "kill", 4)])  # 10 players: 2 self-heals
+    assert dead(s) == [] and s.players[4].state["self_heals_left"] == 1
+
+    def used_up(st):
+        st.players[4].state["self_heals_left"] = 0
     with pytest.raises(Rejected):
-        handle(s, K.SubmitAction(4, "heal", 4), 0)
+        run_night([(4, "heal", 4)], mutate=used_up)
+
+
+@pytest.mark.parametrize("n,heals", [(5, 1), (9, 1), (10, 2), (15, 3), (20, 4)])
+def test_doctor_self_heal_count(n, heals):
+    cast = {1: "jailor", 2: "doctor", 3: "godfather"}
+    cast.update({i: "sheriff" for i in range(4, n + 1)})
+    assert make_state(cast).players[2].state["self_heals_left"] == heals
 
 
 @pytest.mark.parametrize("n,alerts", [(5, 1), (9, 1), (10, 2), (14, 2), (15, 3), (20, 4)])

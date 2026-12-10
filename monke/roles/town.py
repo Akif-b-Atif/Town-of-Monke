@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from .. import constants as C
 from ..errors import Rejected
-from .base import AbilityDef, RoleDef, RoleHandler
+from .base import AbilityDef, RoleDef, RoleHandler, scaled_uses
 from .registry import register
 
 # D1: Town of Salem gives the Veteran Basic defense while on alert. The spec table says "None" and
@@ -69,7 +69,7 @@ class DoctorHandler(RoleHandler):
     role = DOCTOR
 
     def init_state(self, state, player):
-        return {"self_heals_left": 1}
+        return {"self_heals_left": scaled_uses(state)}
 
     def validate(self, state, player, ability, target, active):
         if target == player.slot and player.state.get("self_heals_left", 0) <= 0:
@@ -143,7 +143,7 @@ class BodyguardHandler(RoleHandler):
     role = BODYGUARD
 
     def init_state(self, state, player):
-        return {"self_guards_left": max(1, len(state.players) // 5)}
+        return {"self_guards_left": scaled_uses(state)}
 
     def validate(self, state, player, ability, target, active):
         if target == player.slot and player.state.get("self_guards_left", 0) <= 0:

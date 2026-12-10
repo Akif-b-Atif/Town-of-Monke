@@ -110,8 +110,10 @@ The README used to say "create a `RoleDef` and a handler and call `register()`".
   and not while jailed. (The original spec said "Night only" for dead Mafia; the owner confirmed always-readable.)
 - **A blocked Serial Killer attacks the blocker**, even without a chosen target. An Escort who targets the prisoner just
   gets "target in jail".
-- **Win check extras:** only Neutral Evil roles left is a draw, and two living Serial Killers do not win (the game goes on to
-  the stalemate rule).
+- **Win check extras:** only Neutral Evil roles left is a draw. Neutral killers of the same kind are teammates and win
+  together; different kinds keep fighting until one kind is left (or the stalemate rule ends the game).
+- **Limited uses scale with the player count** (`scaled_uses` in `roles/base.py`): one per 5 players, at least one. The
+  Veteran's alerts, Doctor self-heals, Bodyguard self-guards and Janitor cleans all use it.
 - **Stalemate** counts full cycles (Day lynch plus Night) with zero deaths. Day 1 plus Night 1 is cycle 1.
 
 ## Documentation conventions

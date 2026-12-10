@@ -35,6 +35,12 @@ class RoleDef:
     alert_defense: int = 0  # defense while an alert is active (Veteran)
 
 
+def scaled_uses(state) -> int:
+    """How many uses a limited ability gets: one per 5 players, at least one (Veteran alerts, Doctor self-heals,
+    Bodyguard self-guards, Janitor cleans)."""
+    return max(1, len(state.players) // 5)
+
+
 @dataclass
 class Prompt:
     ability_id: str

@@ -1,5 +1,25 @@
 # Changelog
 
+## [Unreleased] - V2 patch 2
+
+### Added
+- Three new roles: Janitor (MS), Werewolf and Arsonist (NK). Each has a role card, prompts, night results, death lines and
+  documentation.
+- Janitor cleans (one per 5 players, at least one), spent only when the target really dies: the body's role and will are hidden
+  from everyone except the Janitor.
+- Werewolf rampages on even nights: a Powerful attack on the owner of a house and everyone who visits it. A Sheriff sees it as
+  innocent on odd nights and suspicious on even nights.
+- Arsonist: silent dousing (visitors to the Arsonist are doused too), a nightly list of the doused for the Arsonist only, and an
+  Unstoppable ignite that also burns anyone who visits a doused player that night.
+- New causes of death (Werewolf, Arson) and new winners (Werewolf, Arsonist).
+- Tests: scenario tests for the three roles and the win rules (`tests/test_roles_v2b.py`).
+
+### Changed
+- Neutral killers win only when every Town, Mafia and other kind of neutral killer is dead. Killers of the same kind are
+  teammates: two Serial Killers now win together (before, the game continued to a draw).
+- Doctor self-heals are limited by player count (one per 5 players, at least one) instead of once per game.
+- `NK` and `MS` now draw from more roles, so default role lists vary more.
+
 ## [Unreleased] - V2 patch 1
 
 ### Added

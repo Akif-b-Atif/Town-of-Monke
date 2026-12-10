@@ -13,6 +13,8 @@
 | **Dawn** | The moment the night resolves, and the report is posted |
 | **Defense (phase)** | The 30 seconds in a trial where only the accused speaks |
 | **Execute** | The Jailor killing their prisoner (Unstoppable) |
+| **Clean** | The Janitor's ability: if the target dies that night, nobody learns their role or will except the Janitor |
+| **Douse / Ignite** | The Arsonist's two abilities: soak a player in gasoline (silently), or set every doused player and their visitors on fire |
 | **Frame** | The Framer's ability: for one night the target looks guilty to a Sheriff and like a Framer to an Investigator |
 | **Graveyard** | The channel for dead players |
 | **Guard** | The Bodyguard's ability: fight the attacker of the player you guard |
@@ -29,6 +31,7 @@
 | **Prisoner** | The player jailed for the night |
 | **Role card** | The DM that tells you your role |
 | **Role list** | The set of roles in a game (public) |
+| **Rampage** | The Werewolf's even-night attack on a house: its owner and everyone who visits it |
 | **Roleblock** | An Escort or Consort cancelling someone's night action |
 | **Slot** | Your public player number (1 to 20) |
 | **Stalemate** | Three full cycles with no deaths, ending the game in a draw |

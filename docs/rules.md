@@ -126,22 +126,25 @@ everything at once. The order below always applies, and matters for strange case
    A blocked **Serial Killer** is marked to strike the Escort.
 4. **Mafia kill chain.** The Godfather's order and the Mafioso's choice become one kill. See below.
 5. **Alerts.** A Veteran who chose to alert (and is not jailed or blocked) goes on alert and uses one alert.
-6. **Visits.** All investigate, heal, roleblock, kill, watch, guard, frame and shoot actions become *visits*. A visit to the prisoner **fails**, and
+6. **Visits.** All investigate, heal, roleblock, kill, watch, guard, frame, shoot, rampage, douse and clean actions become *visits*. A visit to the prisoner **fails**, and
    the visitor is told. Jailing, executing, alerting and haunting are **not** visits.
 7. **Alert shots.** Every visitor to an alert Veteran is shot (a Powerful attack).
-8. **Heals.** Doctors' healing is applied (a self-heal uses up the one-time self-heal).
-9. **Attacks.** Mafia kill, Serial Killer kills, Vigilante shots, the SK's revenge on blockers or on the Jailor,
-   executions and haunts are all evaluated **at the same time** against the state *before* any deaths. An attack succeeds
+8. **Heals.** Doctors' healing is applied (a self-heal uses up one of the Doctor's limited self-heals).
+9. **Attacks.** Mafia kill, Serial Killer kills, Vigilante shots, Werewolf rampages (the owner of the house and every
+   visitor to it), an Arsonist's fire (every doused player and every visitor to one), the SK's revenge on blockers or on the
+   Jailor, executions and haunts are all evaluated **at the same time** against the state *before* any deaths. An attack succeeds
    if it is **Unstoppable**, or if the target is **not healed** and the attack level is **higher than their defense**.
    Before an attack below Unstoppable is evaluated, a **Bodyguard** guarding its target steps in: the blow lands on the
    Bodyguard, and the Bodyguard hits the attacker with a Powerful attack. Each Bodyguard fights once a night.
-   A Vigilante whose shot kills a Town player is marked for guilt.
+   A Vigilante whose shot kills a Town player is marked for guilt. After the attacks, an Arsonist's doused list is updated
+   (players doused tonight, and visitors to the Arsonist) and sent to the Arsonist.
 10. **Investigations.** The Sheriff, the Consigliere and the Investigator get their results, and Lookouts get their lists
     of visitors. A player a Framer framed counts as framed for the Sheriff and the Investigator (not the Consigliere).
 11. **Feedback.** Players are told what happened to *their* actions (target healed, target too strong, you were
     attacked, and so on).
 12. **Deaths.** All deaths are applied at once, and announced at dawn. A Vigilante who killed a Town player the night
-    before dies of **guilt** now (nothing can prevent it). If a Jailor executed a **Town** member, they lose their
+    before dies of **guilt** now (nothing can prevent it). A body a **Janitor** cleaned is announced without its role and
+    will; only the Janitor learns them. If a Jailor executed a **Town** member, they lose their
     executions permanently.
 
 Consequences worth remembering:
@@ -213,6 +216,8 @@ with `/will` and `/deathnote`, or with the buttons on your role card.
 | Lynched | Voted guilty by the town |
 | Mafia | A Mafia kill |
 | Serial Killer | A Serial Killer's attack |
+| Werewolf | Mauled in a Werewolf's rampage |
+| Arson | Burned by an Arsonist's fire |
 | Veteran | Shot while visiting an alert Veteran |
 | Vigilante | Shot by a Vigilante |
 | Bodyguard | Killed by a Bodyguard who was guarding the target |
@@ -228,9 +233,9 @@ The game is checked after every death.
 
 | Winner | Condition |
 |---|---|
-| **Town** | At least one Town player is alive, and no Mafia and no Serial Killer is alive |
-| **Mafia** | At least one Mafia member is alive, and no Town and no Serial Killer is alive |
-| **Serial Killer** | One Serial Killer is alive, and no Town and no Mafia |
+| **Town** | At least one Town player is alive, and no Mafia and no neutral killer is alive |
+| **Mafia** | At least one Mafia member is alive, and no Town and no neutral killer is alive |
+| **Serial Killer, Werewolf or Arsonist** | At least one is alive, and no Town, no Mafia and no **other kind** of neutral killer. Killers of the same kind win together |
 | **Jester** | Is lynched. This is separate. The Jester wins **and the game continues** |
 | **Draw** | Nobody alive, only non-killing Neutral roles remain, or the [stalemate rule](#stalemate-and-draws) triggers |
 
@@ -238,8 +243,8 @@ Notes:
 
 - Non-killing Neutral roles, like the Jester, **never block** Town or Mafia from winning.
 - Town and Mafia do **not** have to be a majority. They win only when the opposing killers are all gone.
-- If the Mafia and a Serial Killer are alive and Town is gone, the game continues until one is eliminated or a
-  stalemate is reached.
+- If the Mafia and a neutral killer are alive and Town is gone, the game continues until one is eliminated or a
+  stalemate is reached. The same goes for two different kinds of neutral killer (for example a Werewolf and a Serial Killer).
 
 ## Stalemate and draws
 

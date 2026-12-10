@@ -38,4 +38,6 @@ def sheriff_result(s, p, framed: bool = False) -> str:
     Innocent, other Mafia and non-Town killers are Guilty)."""
     if framed:
         return "Guilty"
+    if p.role_id == "werewolf":  # innocent on odd nights, guilty on even nights (when it can rampage)
+        return "Guilty" if s.night_number % 2 == 0 else "Innocent"
     return get_def(p.role_id).sheriff_result

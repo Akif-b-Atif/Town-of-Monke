@@ -1276,3 +1276,87 @@ action.confirm.watch: "You will watch **{target}**'s house tonight."
 action.confirm.guard: "You will guard **{target}** tonight."
 action.confirm.frame: "You will frame **{target}** tonight."
 action.confirm.investigator: "You will investigate **{target}** tonight."
+
+
+# =============================================================================
+# V2 ROLES, PATCH 2: Janitor, Werewolf, Arsonist
+# =============================================================================
+# ----- JANITOR -----
+role.janitor.name: "Janitor"
+role.janitor.intro: "You are the **Janitor**, the Mafia's cleaner. Each night you may clean up after one player. If they die that night, nobody learns their role or reads their last will. Only you do. Your cleans are limited, and one is spent only when your target really dies.\nWiki: {wiki}"
+role.janitor.goal: "Kill everyone who would oppose the Mafia."
+role.janitor.tips: "Clean the player you expect to die, usually the Mafia's victim, so the town loses a clue. Your own side's kills leave less of a trail."
+role.janitor.reveal: "{player} was the **Janitor**, who left no evidence behind."
+role.janitor.wiki: "https://town-of-salem.fandom.com/wiki/Janitor"
+ability.janitor.clean.label: "Clean up after someone ({count} cleans left)"
+
+# ----- WEREWOLF -----
+role.werewolf.name: "Werewolf"
+role.werewolf.intro: "You are the **Werewolf**, a beast that wakes only when the moon is full. On even-numbered nights you may rampage at one player's house: you attack its owner, even if they are not home, and everyone who visits. Choose your own house to stay home and maul your visitors. You have Basic defense.\nWiki: {wiki}"
+role.werewolf.goal: "Be the last killer standing."
+role.werewolf.tips: "Rampage at a house you expect to be busy, or stay home and wait. A Sheriff sees you as innocent on odd nights and suspicious on even nights."
+role.werewolf.reveal: "{player} was the **Werewolf**, a beast that finally fell."
+role.werewolf.wiki: "https://town-of-salem.fandom.com/wiki/Werewolf"
+ability.werewolf.rampage.label: "Rampage at someone's house"
+
+# ----- ARSONIST -----
+role.arsonist.name: "Arsonist"
+role.arsonist.intro: "You are the **Arsonist**, a quiet menace with a can of gasoline. Each night you may douse one player, and anyone who visits your house is doused too. Nobody is told they are doused. On any night you may ignite instead: every doused player burns, and so does everyone who visits a doused player that night. Fire is Unstoppable. You have Basic defense.\nWiki: {wiki}"
+role.arsonist.goal: "Be the last killer standing."
+role.arsonist.tips: "Be patient. Douse many people, then ignite once. Every dawn you are told who is doused."
+role.arsonist.reveal: "{player} was the **Arsonist**, who went up in smoke."
+role.arsonist.wiki: "https://town-of-salem.fandom.com/wiki/Arsonist"
+ability.arsonist.douse.label: "Douse someone in gasoline"
+ability.arsonist.ignite.label: "Ignite everyone who is doused"
+
+# ----- Night results. Vars: {target}, {role}, {will}, {players} (a list of names). -----
+janitor.result:
+  - "You cleaned **{target}**'s body. They were a **{role}**."
+  - "**{target}** is gone without a trace. You learned they were a **{role}**."
+  - "The job is done. **{target}** was a **{role}**."
+janitor.will:
+  - "**{target}**'s last will, for your eyes only: {will}"
+  - "You found a note on **{target}**'s body. It reads: {will}"
+janitor.no_cleans: "You have no cleans left."
+arsonist.list:
+  - "Doused: {players}."
+  - "The gasoline is on: {players}."
+  - "Tonight's list of the doused: {players}."
+arsonist.nobody:
+  - "Nobody is doused yet."
+  - "Nobody smells of gasoline yet."
+  - "Your list of the doused is empty."
+arsonist.nothing_to_ignite: "Nobody is doused, so there is nothing to ignite."
+
+# ----- Causes of death. Vars: {player}. -----
+death.cleaned:
+  - "The body had been cleaned. Nobody can tell who {player} really was."
+  - "Someone scrubbed the scene. {player}'s role and will are lost."
+  - "There is nothing left to identify {player} by."
+death.cause.werewolf:
+  - "{player} was mauled by a Werewolf."
+  - "A Werewolf tore {player} apart in the night."
+  - "{player} was in the wrong house when a Werewolf came calling."
+death.cause.arson:
+  - "{player} was burned alive."
+  - "{player} went up in flames."
+  - "The fire took {player}."
+ui.cause.werewolf: "a Werewolf"
+ui.cause.arson: "fire"
+
+# ----- Confirmations shown on a night prompt after a choice. -----
+action.confirm.rampage: "You will rampage at **{target}**'s house tonight."
+action.confirm.douse: "You will douse **{target}** tonight."
+action.confirm.ignite: "You will ignite everything tonight."
+action.confirm.ignite_off: "You will not ignite tonight."
+action.confirm.clean: "You will clean up after **{target}** tonight."
+
+# ----- Winning. -----
+end.werewolf:
+  - "**The Werewolf wins!** The moon is full and nobody is left to howl at it."
+  - "**The Werewolf wins!** The town is quiet, except for the growling."
+end.arsonist:
+  - "**The Arsonist wins!** All that is left is ash."
+  - "**The Arsonist wins!** The town burns, and so does everyone who stood in the way."
+ui.end.title.werewolf: "The Werewolf wins!"
+ui.end.title.arsonist: "The Arsonist wins!"

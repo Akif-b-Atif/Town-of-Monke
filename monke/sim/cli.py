@@ -139,7 +139,8 @@ def run_game(seed: int, n: int = None, sink=None) -> GameState:
         s = res.state
         _check_reasons(res.events)
         _check_invariants(s)
-    assert s.winning_faction in ("TOWN", "MAFIA", "SERIAL_KILLER", "DRAW")
+    from ..roles import all_defs
+    assert s.winning_faction in {"TOWN", "MAFIA", "DRAW"} | {d.win_faction for d in all_defs() if d.group == "NK"}
     return s
 
 
